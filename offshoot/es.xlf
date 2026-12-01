@@ -5777,6 +5777,42 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
 <trans-unit id="sa81e2e178133d030">
   <source>Full catalog record</source>
 </trans-unit>
+<trans-unit id="sfd1ae285071972da">
+  <source>Flat</source>
+</trans-unit>
+<trans-unit id="s9366a70f67b6e877">
+  <source>Enhanced</source>
+</trans-unit>
+<trans-unit id="sbc2bd0b8e90bf8f4">
+  <source>(Hz)</source>
+</trans-unit>
+<trans-unit id="sdb4151e7ed11e9ed">
+  <source>Spatial Audio</source>
+</trans-unit>
+<trans-unit id="sc14fb9a22a24f969">
+  <source>Equalizer presets: <x id="0" equiv-text="${activePreset.name}"/></source>
+</trans-unit>
+<trans-unit id="s9e8c6564be30113f">
+  <source>Equalizer presets</source>
+</trans-unit>
+<trans-unit id="s7fbaac7d29387df8">
+  <source>Save current as preset...</source>
+</trans-unit>
+<trans-unit id="s83bc53c2106f48c2">
+  <source>Equalizer effects are not available in this browser.</source>
+</trans-unit>
+<trans-unit id="sb075f408d63a7acb">
+  <source>Close equalizer</source>
+</trans-unit>
+<trans-unit id="s11f7e78a2ce0d76e">
+  <source><x id="0" equiv-text="${kilohertz}"/> kHz</source>
+</trans-unit>
+<trans-unit id="s21210937a2c9f5e1">
+  <source><x id="0" equiv-text="${frequency}"/> Hz</source>
+</trans-unit>
+<trans-unit id="s21803937a31adbf5">
+  <source><x id="0" equiv-text="${signed}"/> dB</source>
+</trans-unit>
 </body>
 </file>
 </xliff>
