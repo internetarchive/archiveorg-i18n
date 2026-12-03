@@ -1,6 +1,6 @@
 # archiveorg-i18n
 
-Translations for archive.org. The strings are edited in Weblate (weblate.archive.org), not by pull request. Weblate commits straight to this repo.
+Translations for archive.org. Translators edit the strings in Weblate at [translate.archive.org](https://translate.archive.org/projects/archiveorg/), not by pull request here.
 
 ## Layout
 
@@ -10,16 +10,18 @@ One folder per project, one file per language:
 offshoot/es.xlf
 ```
 
-Files are XLIFF 1.2, as written by `@lit/localize`. More projects (elements, petabox) will get their own folders later.
+Files are XLIFF 1.2, as written by `@lit/localize`. More projects (elements, petabox) will get their own folders later, each as its own Weblate component.
 
-## How projects use it
+## How it works
 
-1. Offshoot extracts its source strings and sends the updated `.xlf` files here.
-2. Weblate picks them up and translators work on them there.
-3. Weblate commits the translations back to this repo.
-4. A bot opens a merge request on offshoot that pins the new translations. A person reviews and merges it.
+1. Offshoot extracts its source strings on every merge to its main branch and commits the updated `.xlf` files here.
+2. Weblate picks up the change (through the repo's push webhook) and translators work on it there.
+3. Weblate pushes the translations to the `weblate` branch and opens a pull request. Nothing from Weblate goes straight to `main`.
+4. Offshoot's build pulls `main`, checks each language file (it has to parse and its placeholders have to match the source), and only uses the ones that pass. A failing language keeps the copy offshoot already has.
 
-Nothing here reaches production without that review.
+## Adding a language
+
+Adding a language in Weblate is turned off, since there's no base file. To add one, add it to `targetLocales` in offshoot and commit its `.xlf` here.
 
 ## Reviewers
 
