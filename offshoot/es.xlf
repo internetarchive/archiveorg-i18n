@@ -9,7 +9,7 @@
 <trans-unit id="h6efbfbf63350e81f">
   <source><x id="0" equiv-text="${countTemplate(this.viewCount)}"/> Views</source>
 <target>
-  <x id="0" equiv-text="${this.viewCount}"/> Puntos de vista</target>
+  Puntos de vista</target>
 </trans-unit>
 <trans-unit id="s66bd00906b5026c1">
   <source>STREAM ONLY</source>
