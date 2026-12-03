@@ -5815,6 +5815,9 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
 <trans-unit id="s1ad5b0494c0a024b">
   <source>View full item on archive.org</source>
 </trans-unit>
+<trans-unit id="s31b20ca3e2d69ae6">
+  <source>Limit reached</source>
+</trans-unit>
 </body>
 </file>
 </xliff>
