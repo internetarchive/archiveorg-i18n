@@ -74,6 +74,8 @@ def parse(xml_bytes):
         raise ValueError("DOCTYPE and ENTITY declarations are not allowed")
     if re.search(r"<(group|alt-trans)[\s>/]", xml, re.I):
         raise ValueError("<group> and <alt-trans> are not allowed")
+    if re.search(r"</?[A-Za-z_][^\s>/]*:", xml):
+        raise ValueError("prefixed element names are not allowed")
     if re.search(r"<!--|<\?(?!xml[\s?])", xml):
         raise ValueError("comments and processing instructions are not allowed")
     for tag in re.findall(r"<[A-Za-z][^<>]*>", xml):
