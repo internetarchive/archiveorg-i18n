@@ -34,4 +34,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           HEAD_REF: ${{ github.event.pull_request.head.ref }}
-        run: python3 scripts/validate_translations.py "$BASE_SHA" "$HEAD_SHA" "$HEAD_REF"
+        run: |
+          if [ ! -f scripts/validate_translations.py ]; then
+            echo "::notice::The base branch has no validator yet (this PR adds it), nothing to run."
+            exit 0
+          fi
+          python3 scripts/validate_translations.py "$BASE_SHA" "$HEAD_SHA" "$HEAD_REF"

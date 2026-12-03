@@ -19,8 +19,16 @@ MAX_ATTRIBUTES_PER_TAG = 30
 FILE_RE = re.compile(r"^([A-Za-z0-9_-]+)/([A-Za-z]{2,3}(?:[-_][A-Za-z0-9]+)*)\.xlf$")
 PLACEHOLDER_RE = re.compile(r"\x00x:[^\x00]*\x00")
 TAG_RE = re.compile(r"</?[A-Za-z][^<>]*>")
-EQUIV_CODE_RE = re.compile(r"\$\{[^}]*\}")
-MARKUP_RE = re.compile(r"[<>`'\"\\]")
+
+
+def esc(value, prop=False):
+    """Escapes text for a GitHub workflow command so file content can't inject commands."""
+    value = str(value).replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return value.replace(":", "%3A").replace(",", "%2C") if prop else value
+
+
+def annotate(level, path, msg):
+    print(f"::{level} file={esc(path, True)}::{esc(msg)}")
 
 
 def git(*args):
@@ -51,7 +59,17 @@ def parse(xml_bytes):
     """Returns (target_language, [(id, source, target or None)]). Raises ValueError."""
     if len(xml_bytes) > MAX_BYTES:
         raise ValueError("file is too large")
-    xml = xml_bytes.decode("utf-8", errors="replace")
+    # The text checks below and the XML parser must see the same characters, so
+    # only plain UTF-8 is accepted: no BOM, no other declared encoding.
+    if xml_bytes.startswith((b"\xef\xbb\xbf", b"\xff\xfe", b"\xfe\xff")) or b"\x00" in xml_bytes:
+        raise ValueError("file is not plain UTF-8")
+    try:
+        xml = xml_bytes.decode("utf-8")
+    except UnicodeDecodeError:
+        raise ValueError("file is not valid UTF-8")
+    declared = re.match(r"<\?xml[^>]*?encoding\s*=\s*[\"']([^\"']*)[\"']", xml)
+    if declared and declared.group(1).lower() not in ("utf-8", "utf8"):
+        raise ValueError("encoding must be UTF-8")
     if re.search(r"<!DOCTYPE|<!ENTITY", xml, re.I):
         raise ValueError("DOCTYPE and ENTITY declarations are not allowed")
     if re.search(r"<(group|alt-trans)[\s>/]", xml, re.I):
@@ -110,18 +128,11 @@ def target_matches_source(source, target):
     sh, th = placeholders(source), placeholders(target)
     if sorted(p[0] for p in sh) != sorted(p[0] for p in th):
         return "placeholders differ from the source"
+    # Each placeholder keeps the source's equiv-text for its id, byte for byte.
     equiv_of = dict(sh)
-    source_equivs = {p[1] for p in sh}
-    skeleton = lambda e: EQUIV_CODE_RE.sub("${}", e)
     for pid, equiv in th:
-        expected = equiv_of.get(pid, "")
-        if equiv == expected:
-            continue
-        if equiv in source_equivs:
-            return "placeholders are swapped"
-        want, got = skeleton(expected), skeleton(equiv)
-        if got != want and (MARKUP_RE.search(want) or MARKUP_RE.search(got)):
-            return "placeholder markup differs from the source"
+        if equiv != equiv_of[pid]:
+            return "placeholder text differs from the source"
     st, tt = PLACEHOLDER_RE.sub("", source), PLACEHOLDER_RE.sub("", target)
     if sorted(TAG_RE.findall(st)) != sorted(TAG_RE.findall(tt)):
         return "markup differs from the source"
@@ -156,7 +167,7 @@ def main():
     def fail(path, msg):
         nonlocal failed
         failed = True
-        print(f"::error file={path}::{msg}")
+        annotate("error", path, msg)
 
     checked = 0
     for line in changed.decode().splitlines():
@@ -179,21 +190,29 @@ def main():
             fail(path, f'target-language is "{language}" but the file is {locale}.xlf.')
             continue
         sources = base_sources(base, folder)
+        try:
+            old = {u[0]: u[2] for u in parse(git("show", f"{base}:{path}"))[1]}
+        except (ValueError, subprocess.CalledProcessError):
+            old = {}
         bad = 0
         for uid, source, target in units:
             if target is None or target.strip() == "":
+                continue
+            # Only translations this PR adds or edits are judged. Offshoot commits
+            # new sources straight to main, so an untouched unit can lag its source.
+            if old.get(uid) == target:
                 continue
             ref = sources.get(uid)
             if ref is None:
                 # No source to compare with, so only plain text is safe.
                 if "\x00" in target or "<" in target:
-                    print(f"::warning file={path}::unit {uid} has markup and is not in {base[:7]}, offshoot will drop it.")
+                    annotate("warning", path, f"unit {uid} has markup and is not in {base[:7]}, offshoot will drop it.")
                 continue
             why = target_matches_source(ref, target)
             if why:
                 bad += 1
                 fail(path, f"unit {uid}: {why}")
-        print(f"{path}: {len(units)} units, {bad} failed")
+        print(f"{esc(path)}: {len(units)} units, {bad} failed")
     print(f"checked {checked} translation file(s)")
     return 1 if failed else 0
 
