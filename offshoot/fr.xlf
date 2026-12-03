@@ -3784,10 +3784,6 @@ You cannot re-use a screenname once it has been changed.</source>
   <source>Share this item</source>
 <target>Partager cet élément</target>
 </trans-unit>
-<trans-unit id="s8fa11c1b067ca4c8">
-  <source>list of test books</source>
-<target>liste de livres de test</target>
-</trans-unit>
 <trans-unit id="sdd1ff569edd7147e">
   <source>Viewable Files (<x id="0" equiv-text="${this.viewableFiles.length}"/>)</source>
 <target>Fichiers consultables (<x id="0" equiv-text="${this.viewableFiles.length}"/>)</target>
@@ -5184,20 +5180,8 @@ You cannot re-use a screenname once it has been changed.</source>
 <trans-unit id="s4e8b531b1d057a01">
   <source>The whole saga → History of the LMA</source>
 </trans-unit>
-<trans-unit id="s65ecd4d91eee175c">
-  <source>List is full</source>
-</trans-unit>
 <trans-unit id="sac7a18ef471610f8">
   <source>List limit reached</source>
-</trans-unit>
-<trans-unit id="s32cbba6e0e5e48ac">
-  <source>Each list may hold only <x id="0" equiv-text="${LIST_ITEM_LIMIT}"/> items.</source>
-</trans-unit>
-<trans-unit id="sb0204be1d24e8cc3">
-  <source>Your account may have only <x id="0" equiv-text="${USER_LIST_LIMIT}"/> lists.</source>
-</trans-unit>
-<trans-unit id="s31f1afc1bfe1cb3a">
-  <source>Learn more</source>
 </trans-unit>
 <trans-unit id="scf75801980a011ce">
   <source>Audio/Visual</source>
@@ -5285,6 +5269,24 @@ You cannot re-use a screenname once it has been changed.</source>
 </trans-unit>
 <trans-unit id="s21803937a31adbf5">
   <source><x id="0" equiv-text="${signed}"/> dB</source>
+</trans-unit>
+<trans-unit id="s9d9467274b84a63e">
+  <source>List full</source>
+</trans-unit>
+<trans-unit id="s1332fef3ef0a3c76">
+  <source>Internet Archive: Error</source>
+</trans-unit>
+<trans-unit id="sa9e3891cadbf2913">
+  <source>This item is no longer available.</source>
+</trans-unit>
+<trans-unit id="s4809d802fad284fd">
+  <source>About this item</source>
+</trans-unit>
+<trans-unit id="s22f8adf5d4967ae2">
+  <source>View this item on archive.org</source>
+</trans-unit>
+<trans-unit id="s1ad5b0494c0a024b">
+  <source>View full item on archive.org</source>
 </trans-unit>
 </body>
 </file>
