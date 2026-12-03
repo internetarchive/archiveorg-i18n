@@ -4,7 +4,7 @@
 <body>
 <trans-unit id="s7f59f507e02a2f38">
   <source>View</source>
-<target>Vista</target>
+<target>Ver</target>
 </trans-unit>
 <trans-unit id="h6efbfbf63350e81f">
   <source><x id="0" equiv-text="${countTemplate(this.viewCount)}"/> Views</source>
