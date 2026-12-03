@@ -16,7 +16,7 @@ Files are XLIFF 1.2, as written by `@lit/localize`. More projects (elements, pet
 
 1. Offshoot extracts its source strings on every merge to its main branch and commits the updated `.xlf` files here.
 2. Weblate picks up the change (through the repo's push webhook) and translators work on it there.
-3. Weblate pushes the translations to the `weblate` branch and opens a pull request. Nothing from Weblate goes straight to `main`.
+3. Weblate pushes the translations to the `weblate` branch and opens a pull request. Nothing from Weblate goes straight to `main`. The `Validate translations` check runs on that PR and fails it if a file doesn't parse or a translation changes the source's placeholders or markup.
 4. Offshoot's build pulls `main`, checks each language file (it has to parse and its placeholders have to match the source), and only uses the ones that pass. A failing language keeps the copy offshoot already has.
 
 ## Adding a language
