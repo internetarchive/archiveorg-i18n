@@ -90,7 +90,8 @@ jobs:
 
       - name: Say the agent was skipped (no credential)
         if: env.HAS_AGENT_TOKEN != 'true'
-        run: echo "Agent review skipped: the CLAUDE_CODE_OAUTH_TOKEN secret isn't set on this repo." > agent-status.txt
+        run: |
+          echo "Agent review skipped, the CLAUDE_CODE_OAUTH_TOKEN secret isn't set on this repo." > agent-status.txt
 
       - name: Abuse review (agent; writes review-verdict.json only)
         if: env.HAS_AGENT_TOKEN == 'true'
