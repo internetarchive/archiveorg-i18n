@@ -9,7 +9,7 @@
       <trans-unit id="h6efbfbf63350e81f" xml:space="preserve">
         <source><x id="0" equiv-text="${countTemplate(this.viewCount)}"/> Views</source>
         <target state="translated">
-  <x id="0" equiv-text="${this.viewCount}"/> Puntos de vista</target>
+  <x id="0" equiv-text="${countTemplate(this.viewCount)}"/> Puntos de vista</target>
       </trans-unit>
       <trans-unit id="s66bd00906b5026c1" xml:space="preserve">
         <source>STREAM ONLY</source>
@@ -645,7 +645,7 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       </trans-unit>
       <trans-unit id="sa4b15232b898876a" xml:space="preserve">
         <source><x id="0" equiv-text="${this.readableStorageSize}"/> (in <x id="1" equiv-text="${formattedNumFiles}"/> files)</source>
-        <target state="translated"><x id="0" equiv-text="${this.readableStorageSize}"/> (en <x id="1" equiv-text="${numFiles.toLocaleString()}"/> archivos)</target>
+        <target state="translated"><x id="0" equiv-text="${this.readableStorageSize}"/> (en <x id="1" equiv-text="${formattedNumFiles}"/> archivos)</target>
       </trans-unit>
       <trans-unit id="s52cfa1d198476806" xml:space="preserve">
         <source>Item</source>
@@ -883,7 +883,7 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
         <source>on
                 <x id="0" equiv-text="&lt;time datetime=&quot;${this.makeDatetimeProperty(uploadDate)}&quot; itemprop=&quot;uploadDate&quot;&gt;${this.formatDate(uploadDate)}&lt;/time&gt;"/></source>
         <target state="translated">el
-                <x id="0" equiv-text="&lt;time datetime=&quot;${this.makeDatetimeProperty(uploadDate)}&quot; itemprop=&quot;uploadDate&quot;&gt;${this.dateFormatter.format(uploadDate)}&lt;/time&gt;"/></target>
+                <x id="0" equiv-text="&lt;time datetime=&quot;${this.makeDatetimeProperty(uploadDate)}&quot; itemprop=&quot;uploadDate&quot;&gt;${this.formatDate(uploadDate)}&lt;/time&gt;"/></target>
       </trans-unit>
       <trans-unit id="sc592307ea80f16b9" xml:space="preserve">
         <source>Unknown</source>
@@ -1289,7 +1289,7 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       </trans-unit>
       <trans-unit id="sb17cdc02b5e6a76f" xml:space="preserve">
         <source><x id="0" equiv-text="${formattedCount}"/> shows</source>
-        <target state="translated"><x id="0" equiv-text="${count.toLocaleString()}"/> conciertos</target>
+        <target state="translated"><x id="0" equiv-text="${formattedCount}"/> conciertos</target>
       </trans-unit>
       <trans-unit id="sd7172f6a7df81166" xml:space="preserve">
         <source>Add to queue</source>
@@ -1317,7 +1317,7 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       </trans-unit>
       <trans-unit id="s376197e560d67188" xml:space="preserve">
         <source><x id="0" equiv-text="${formattedCount}"/> reviews</source>
-        <target state="translated"><x id="0" equiv-text="${count.toLocaleString()}"/> reseñas</target>
+        <target state="translated"><x id="0" equiv-text="${formattedCount}"/> reseñas</target>
       </trans-unit>
       <trans-unit id="h96a2c6df087be296" xml:space="preserve">
         <source><x id="0" equiv-text="&lt;span class=&quot;initial&quot;&gt;"/>L<x id="1" equiv-text="&lt;/span&gt;"/>ive
@@ -1501,7 +1501,7 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       </trans-unit>
       <trans-unit id="s165c7f85a177766b" xml:space="preserve">
         <source><x id="0" equiv-text="${formatNumber(numResults)}"/> Results</source>
-        <target state="translated"><x id="0" equiv-text="${numResults.toLocaleString()}"/> resultados</target>
+        <target state="translated"><x id="0" equiv-text="${formatNumber(numResults)}"/> resultados</target>
       </trans-unit>
       <trans-unit id="s66083bc90e5cf807" xml:space="preserve">
         <source>Browse:</source>
@@ -2353,7 +2353,7 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       </trans-unit>
       <trans-unit id="s687bec1dab239c89" xml:space="preserve">
         <source><x id="0" equiv-text="${count}"/> tracks in queue</source>
-        <target state="translated"><x id="0" equiv-text="${this.queueCount.toLocaleString()}"/> pistas en la cola</target>
+        <target state="translated"><x id="0" equiv-text="${count}"/> pistas en la cola</target>
       </trans-unit>
       <trans-unit id="sc448d806d9fce5b3" xml:space="preserve">
         <source>Drag to reorder</source>
@@ -3897,7 +3897,7 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       </trans-unit>
       <trans-unit id="s94a28fb1d6a34c8d" xml:space="preserve">
         <source><x id="0" equiv-text="${formattedCount}"/> file</source>
-        <target state="translated"><x id="0" equiv-text="${count}"/> archivo</target>
+        <target state="translated"><x id="0" equiv-text="${formattedCount}"/> archivo</target>
       </trans-unit>
       <trans-unit id="sd1f81284eeb7b503" xml:space="preserve">
         <source>File</source>
