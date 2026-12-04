@@ -58,8 +58,8 @@ concurrency:
 
 env:
   # Only this branch, in this repo, by this author, is landed automatically.
-  AUTO_LAND_BRANCH: weblate
-  AUTO_LAND_AUTHOR: openlibrary-bot
+  AUTO_LAND_BRANCH: weblate-test-10200-good
+  AUTO_LAND_AUTHOR: iauxagent
 
 jobs:
   review:
