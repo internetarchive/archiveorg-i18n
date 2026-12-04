@@ -1951,7 +1951,7 @@ You cannot re-use a screenname once it has been changed.</source>
       </trans-unit>
       <trans-unit id="s005053d82b712e0a" xml:space="preserve">
         <source>Notes</source>
-        <target state="translated">Notes-Test</target>
+        <target state="translated">Notes</target>
       </trans-unit>
       <trans-unit id="s280ba245210007a5" xml:space="preserve">
         <source>This item is available with recording samples only</source>
