@@ -13,7 +13,7 @@
       </trans-unit>
       <trans-unit id="s66bd00906b5026c1" xml:space="preserve">
         <source>STREAM ONLY</source>
-        <target state="translated">Solo corriente</target>
+        <target state="translated">Solo <b>corriente</b></target>
       </trans-unit>
       <trans-unit id="s9ef22aa8b5a3055b" xml:space="preserve">
         <source>IN COLLECTIONS</source>
