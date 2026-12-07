@@ -4598,10 +4598,6 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
         <source>Save current view</source>
         <target state="translated">Guardar la vista actual</target>
       </trans-unit>
-      <trans-unit id="s80f603b54a9209ce" xml:space="preserve">
-        <source>Road Trip</source>
-        <target state="translated">Road Trip</target>
-      </trans-unit>
       <trans-unit id="s4bc2f20b82f60272" xml:space="preserve">
         <source>Nothing playing yet</source>
         <target state="translated">Aún no suena nada</target>
@@ -4633,10 +4629,6 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       <trans-unit id="s456ee30d42a014f1" xml:space="preserve">
         <source>Next show</source>
         <target state="translated">Concierto siguiente</target>
-      </trans-unit>
-      <trans-unit id="s680fc90489553ed6" xml:space="preserve">
-        <source>Timeline</source>
-        <target state="translated">Línea de tiempo</target>
       </trans-unit>
       <trans-unit id="s5b528a7f6c0c40af" xml:space="preserve">
         <source>Volume</source>
@@ -5778,9 +5770,6 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       </trans-unit>
       <trans-unit id="s9e8c6564be30113f">
         <source>Equalizer presets</source>
-      </trans-unit>
-      <trans-unit id="s7fbaac7d29387df8">
-        <source>Save current as preset...</source>
       </trans-unit>
       <trans-unit id="s83bc53c2106f48c2">
         <source>Equalizer effects are not available in this browser.</source>
