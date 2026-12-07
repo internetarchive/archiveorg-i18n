@@ -1,0 +1,237 @@
+name: Weblate translation review
+
+# Every PR that changes a translation file gets an agent review, posted as one PR
+# comment: an abuse verdict, and a report-only check that the new translations mean
+# what the English says.
+#
+# Weblate's own PR (head branch `weblate` in THIS repo, opened by openlibrary-bot) is
+# then landed hands-free, so translators never wait on it. Every other PR (a fork, or
+# a branch pushed by staff) gets the comment and the normal checks, then waits for a
+# person. A PR labelled `no-automation` is skipped entirely.
+#
+# Two jobs on purpose:
+#
+#   review   runs the agents with READ-ONLY permissions. The translations are
+#            attacker-controllable, so a prompt-injected agent must have no power to
+#            act: its token can't write, comment, push or merge. It only reads the
+#            diff and writes verdict files (data). A missing verdict is "unknown".
+#
+#   enforce  runs NO agent. It does every privileged action deterministically. It
+#            never checks out or runs the PR head: the head is fetched and read as
+#            DATA (git show / git diff), and only scripts from the base checkout run.
+#            It lands Weblate's PR (merge commit, so Weblate's history is kept) only
+#            when ALL of these hold:
+#              1. the diff touches only <project>/<locale>.xlf   (weblate_review_guard.py)
+#              2. the agent didn't return "reject"               (weblate_review_guard.py)
+#              3. validate_translations.py passes on the PR's files
+#              4. the PR head is still the commit that was reviewed
+#            The agent is an abuse filter, not the gate. "safe", "unknown" and a
+#            missing verdict all pass. The deterministic checks are the real boundary,
+#            and translation text is bounded and revertible. (An LLM is neither a
+#            reliable emitter nor a fair judge of languages it doesn't speak.)
+#
+# pull_request_target (not pull_request) so the run has the base repo's context and
+# secrets on every PR, forks included. That's safe only because this workflow never
+# runs PR-provided code. This file is read from the base branch, so a PR can't change it.
+#
+# Secrets:
+#   CLAUDE_CODE_OAUTH_TOKEN  Claude credential for the two agent steps. If it isn't set
+#                            the agent steps are skipped, the comment says so, and the
+#                            verdict is "unknown" (which doesn't hold Weblate's PR).
+#
+# The enforce job lands with the workflow's own GITHUB_TOKEN (contents and pull-requests
+# write). If `main` ever requires status checks or reviews that GITHUB_TOKEN can't
+# satisfy, the merge is refused. The comment says so and the PR stays open for a
+# person. Landing then needs a token that may bypass the rule (a PAT or GitHub App
+# token in place of github.token in the enforce job's GH_TOKEN).
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '**/*.xlf'
+
+concurrency:
+  group: weblate-review-${{ github.event.pull_request.number }}
+  # Not cancelled mid-run: the enforce job may be landing a merge.
+  cancel-in-progress: false
+
+env:
+  # Only this branch, in this repo, by this author, is landed automatically.
+  AUTO_LAND_BRANCH: weblate
+  AUTO_LAND_AUTHOR: openlibrary-bot
+
+jobs:
+  review:
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-automation') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: read
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      BASE_REF: ${{ github.base_ref }}
+      HAS_AGENT_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    steps:
+      # The BASE branch (trusted). The PR head is never checked out.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref }}
+          fetch-depth: 0
+
+      - name: Build the diff and the entries to check (PR head read as DATA)
+        id: collect
+        run: |
+          git fetch origin "pull/${PR}/head:pr-head"
+          git diff "origin/${BASE_REF}...pr-head" -- '*.xlf' > pr.diff
+          echo "diff lines: $(wc -l < pr.diff)"
+          python3 scripts/meaning_check.py extract --base "origin/${BASE_REF}" --head pr-head --max 400 --out meaning-entries.json
+          echo "count=$(python3 -c 'import json; print(json.load(open("meaning-entries.json"))["checked"])')" >> "$GITHUB_OUTPUT"
+
+      - name: Say the agent was skipped (no credential)
+        if: env.HAS_AGENT_TOKEN != 'true'
+        run: |
+          echo "Agent review skipped, the CLAUDE_CODE_OAUTH_TOKEN secret isn't set on this repo." > agent-status.txt
+
+      - name: Abuse review (agent; writes review-verdict.json only)
+        if: env.HAS_AGENT_TOKEN == 'true'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          prompt: "@weblate-review-instructions.md"
+          claude_args: "--max-turns 25 --model claude-sonnet-5 --permission-mode acceptEdits --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/**)"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # The job's own read-only token, so the action skips its GitHub App token
+          # exchange (which fails under pull_request_target). A prompt-injected agent
+          # still can't write, comment or merge.
+          github_token: ${{ github.token }}
+
+      - name: Meaning check (agent; writes meaning-findings.json only)
+        if: env.HAS_AGENT_TOKEN == 'true' && steps.collect.outputs.count != '0'
+        continue-on-error: true
+        uses: anthropics/claude-code-action@v1
+        with:
+          prompt: "@meaning-check-instructions.md"
+          claude_args: "--max-turns 40 --model claude-sonnet-5 --permission-mode acceptEdits --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/**)"
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+
+      - name: Record "unknown" if the agent produced no verdict
+        if: always()
+        run: |
+          if [ ! -f review-verdict.json ]; then
+            echo '{"verdict":"unknown","summary":"The review agent did not produce a verdict."}' > review-verdict.json
+          fi
+          if [ "${{ steps.collect.outcome }}" != "success" ]; then
+            echo "Agent review did not run, collecting the translations failed." > agent-status.txt
+          fi
+          [ -f agent-status.txt ] || echo ran > agent-status.txt
+          cat review-verdict.json
+
+      - name: Upload verdict and findings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weblate-review
+          path: |
+            review-verdict.json
+            agent-status.txt
+            meaning-entries.json
+            meaning-findings.json
+          if-no-files-found: warn
+
+  enforce:
+    needs: review
+    if: ${{ always() && needs.review.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      BASE_REF: ${{ github.base_ref }}
+      HEAD_REF: ${{ github.head_ref }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+      HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+      REPO: ${{ github.repository }}
+    steps:
+      # The BASE branch (trusted code). The PR head is only ever fetched as data.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.base_ref }}
+          fetch-depth: 0
+
+      - name: Download verdict and findings
+        uses: actions/download-artifact@v4
+        with:
+          name: weblate-review
+        continue-on-error: true
+
+      - name: Fall back to "unknown" if there is no verdict
+        run: |
+          if [ ! -f review-verdict.json ]; then
+            echo '{"verdict":"unknown","summary":"No verdict artifact was produced."}' > review-verdict.json
+            echo "The review job produced no result." > agent-status.txt
+          fi
+          [ -f agent-status.txt ] || echo ran > agent-status.txt
+
+      - name: Fetch the PR head as DATA and list the changed files
+        run: |
+          git fetch origin "pull/${PR}/head:pr-head"
+          # Renames are split into add + delete. Anything but an added or modified file
+          # is listed as "<status>:<path>", which the guard refuses.
+          git diff --name-status --no-renames "origin/${BASE_REF}...pr-head" \
+            | awk -F'\t' '$1=="A" || $1=="M" {print $2; next} {print $1 ":" $2}' > changed-files.txt
+          cat changed-files.txt
+
+      - name: Decide whether this PR can land
+        id: decide
+        run: |
+          land=false
+          # The branch, its author and the head repo must all match: a fork can name
+          # its branch `weblate` too.
+          if [ "$BASE_REF" != "main" ] || [ "$HEAD_REF" != "$AUTO_LAND_BRANCH" ] || [ "$PR_AUTHOR" != "$AUTO_LAND_AUTHOR" ] || [ "$HEAD_REPO" != "$REPO" ]; then
+            outcome="Only Weblate's PR is merged automatically. A person will review and merge this one."
+          elif [ "$(git rev-parse pr-head)" != "$HEAD_SHA" ]; then
+            outcome="The PR changed after this run started, so nothing was merged. The next run will check it."
+          elif ! reason="$(python3 scripts/weblate_review_guard.py --verdict-file review-verdict.json --changed-files changed-files.txt 2>&1)"; then
+            outcome="Not merged automatically: ${reason}."
+          elif ! checks="$(python3 scripts/validate_translations.py "$(git rev-parse "origin/${BASE_REF}")" "$HEAD_SHA" "$HEAD_REF" 2>&1)"; then
+            outcome="Not merged automatically: the translation check failed, so this PR stays open for a person. See the Validate translations check."
+          else
+            land=true
+            outcome="The checks passed, so this PR is being merged."
+          fi
+          echo "land=$land" >> "$GITHUB_OUTPUT"
+          echo "$outcome" > outcome.txt
+          echo "$outcome"
+
+      - name: Post the review comment
+        run: |
+          args=(--verdict review-verdict.json --agent-status "$(head -c 300 agent-status.txt)" --outcome "$(cat outcome.txt)")
+          if [ -f meaning-entries.json ]; then
+            args+=(--meaning-entries meaning-entries.json --meaning-findings meaning-findings.json)
+          fi
+          python3 scripts/review_comment.py "${args[@]}" | head -c 60000 > comment.md
+          # Edit this workflow's own comment (found by its marker), else create it.
+          id="$(gh api "repos/${REPO}/issues/${PR}/comments" --paginate \
+            -q '[.[] | select(.body | contains("<!-- weblate-review -->")) | .id] | last // empty')"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${REPO}/issues/comments/${id}" -F body=@comment.md > /dev/null
+          else
+            gh pr comment "$PR" --body-file comment.md
+          fi
+
+      - name: Land the PR (merge commit)
+        if: steps.decide.outputs.land == 'true'
+        run: |
+          # --match-head-commit refuses the merge if the head moved since it was checked.
+          # --merge keeps Weblate's commits so its next pull is clean. The branch stays.
+          if ! gh pr merge "$PR" --merge --match-head-commit "$HEAD_SHA"; then
+            gh pr comment "$PR" --body "Couldn't merge this PR automatically (a conflict, a branch rule, or the branch moved). It stays open for a person."
+            exit 1
+          fi
