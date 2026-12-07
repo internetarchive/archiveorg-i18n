@@ -30,7 +30,8 @@ def main(paths):
         for d in found:
             tool_input = d.get("tool_input") or {}
             target = tool_input.get("file_path") or tool_input.get("path") or ""
-            print(f"  {d.get('tool_name')} {target}")
+            # The path comes from the agent, so print it escaped and bounded.
+            print(f"  {d.get('tool_name')} {json.dumps(str(target))[:200]}")
 
 
 if __name__ == "__main__":
