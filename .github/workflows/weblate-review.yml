@@ -94,28 +94,52 @@ jobs:
         run: |
           echo "Agent review skipped, the CLAUDE_CODE_OAUTH_TOKEN secret isn't set on this repo." > agent-status.txt
 
+      # The agents get Read/Glob/Grep and Write to their one output file, nothing else.
+      # The repo is checked out under /home/runner/work, so the deny list blocks the
+      # runner's dotfiles, the action's temp and tool dirs, and .git (which holds the
+      # checkout token), not all of /home.
       - name: Abuse review (agent; writes review-verdict.json only)
+        id: abuse
         if: env.HAS_AGENT_TOKEN == 'true'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           prompt: "@weblate-review-instructions.md"
-          claude_args: "--max-turns 25 --model claude-sonnet-5 --permission-mode acceptEdits --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/**)"
+          claude_args: |
+            --max-turns 25 --model claude-sonnet-5 --permission-mode acceptEdits
+            --allowedTools Read,Glob,Grep,Write(review-verdict.json)
+            --disallowedTools "Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/runner/.*/**),Read(//home/runner/work/_*/**),Read(.git/**)"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # The job's own read-only token, so the action skips its GitHub App token
           # exchange (which fails under pull_request_target). A prompt-injected agent
           # still can't write, comment or merge.
           github_token: ${{ github.token }}
 
+      # Tool name and file path only: the logs are public and the rest of a call can
+      # quote translation text.
+      - name: List tool calls the abuse review was denied
+        if: always() && steps.abuse.outputs.execution_file != ''
+        run: python3 scripts/print_denials.py "${{ steps.abuse.outputs.execution_file }}"
+
       - name: Meaning check (agent; writes meaning-findings.json only)
+        id: meaning
         if: env.HAS_AGENT_TOKEN == 'true' && steps.collect.outputs.count != '0'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           prompt: "@meaning-check-instructions.md"
-          claude_args: "--max-turns 40 --model claude-sonnet-5 --permission-mode acceptEdits --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/**)"
+          claude_args: |
+            --max-turns 40 --model claude-sonnet-5 --permission-mode acceptEdits
+            --allowedTools Read,Glob,Grep,Write(meaning-findings.json)
+            --disallowedTools "Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/runner/.*/**),Read(//home/runner/work/_*/**),Read(.git/**)"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
+
+      # Tool name and file path only: the logs are public and the rest of a call can
+      # quote translation text.
+      - name: List tool calls the meaning check was denied
+        if: always() && steps.meaning.outputs.execution_file != ''
+        run: python3 scripts/print_denials.py "${{ steps.meaning.outputs.execution_file }}"
 
       - name: Record "unknown" if the agent produced no verdict
         if: always()
