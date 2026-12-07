@@ -4186,9 +4186,6 @@ You cannot re-use a screenname once it has been changed.</source>
       <trans-unit id="sd1f675fb5ed4738d">
         <source>Queue and history</source>
       </trans-unit>
-      <trans-unit id="s80f603b54a9209ce">
-        <source>Road Trip</source>
-      </trans-unit>
       <trans-unit id="s4bc2f20b82f60272">
         <source>Nothing playing yet</source>
       </trans-unit>
@@ -4215,9 +4212,6 @@ You cannot re-use a screenname once it has been changed.</source>
       </trans-unit>
       <trans-unit id="s456ee30d42a014f1">
         <source>Next show</source>
-      </trans-unit>
-      <trans-unit id="s680fc90489553ed6">
-        <source>Timeline</source>
       </trans-unit>
       <trans-unit id="s5b528a7f6c0c40af">
         <source>Volume</source>
@@ -5251,9 +5245,6 @@ You cannot re-use a screenname once it has been changed.</source>
       </trans-unit>
       <trans-unit id="s9e8c6564be30113f">
         <source>Equalizer presets</source>
-      </trans-unit>
-      <trans-unit id="s7fbaac7d29387df8">
-        <source>Save current as preset...</source>
       </trans-unit>
       <trans-unit id="s83bc53c2106f48c2">
         <source>Equalizer effects are not available in this browser.</source>
