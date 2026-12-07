@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -105,6 +106,8 @@ def _cell(value, limit: int = FIELD_LIMIT) -> str:
     text = " ".join(str(value).split())
     if len(text) > limit:
         text = text[: limit - 1] + "…"
+    # Long unbroken token-like runs (an API key an agent was talked into echoing).
+    text = re.sub(r"[A-Za-z0-9_\-]{32,}", "[redacted]", text)
     text = text.replace("\\", "\\\\")
     for ch in "[]()!*_~#|":
         text = text.replace(ch, "\\" + ch)

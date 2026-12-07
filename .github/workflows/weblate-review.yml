@@ -65,6 +65,7 @@ jobs:
   review:
     if: ${{ !contains(github.event.pull_request.labels.*.name, 'no-automation') }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: read
       pull-requests: read
@@ -99,7 +100,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           prompt: "@weblate-review-instructions.md"
-          claude_args: "--max-turns 25 --model claude-sonnet-5 --permission-mode acceptEdits"
+          claude_args: "--max-turns 25 --model claude-sonnet-5 --permission-mode acceptEdits --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/**)"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # The job's own read-only token, so the action skips its GitHub App token
           # exchange (which fails under pull_request_target). A prompt-injected agent
@@ -112,7 +113,7 @@ jobs:
         uses: anthropics/claude-code-action@v1
         with:
           prompt: "@meaning-check-instructions.md"
-          claude_args: "--max-turns 40 --model claude-sonnet-5 --permission-mode acceptEdits"
+          claude_args: "--max-turns 40 --model claude-sonnet-5 --permission-mode acceptEdits --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/**)"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
 
@@ -144,6 +145,7 @@ jobs:
     needs: review
     if: ${{ always() && needs.review.result != 'skipped' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
       pull-requests: write
@@ -180,7 +182,10 @@ jobs:
       - name: Fetch the PR head as DATA and list the changed files
         run: |
           git fetch origin "pull/${PR}/head:pr-head"
-          git diff --name-only --no-renames "origin/${BASE_REF}...pr-head" > changed-files.txt
+          # Renames are split into add + delete. Anything but an added or modified file
+          # is listed as "<status>:<path>", which the guard refuses.
+          git diff --name-status --no-renames "origin/${BASE_REF}...pr-head" \
+            | awk -F'\t' '$1=="A" || $1=="M" {print $2; next} {print $1 ":" $2}' > changed-files.txt
           cat changed-files.txt
 
       - name: Decide whether this PR can land
@@ -189,7 +194,7 @@ jobs:
           land=false
           # The branch, its author and the head repo must all match: a fork can name
           # its branch `weblate` too.
-          if [ "$HEAD_REF" != "$AUTO_LAND_BRANCH" ] || [ "$PR_AUTHOR" != "$AUTO_LAND_AUTHOR" ] || [ "$HEAD_REPO" != "$REPO" ]; then
+          if [ "$BASE_REF" != "main" ] || [ "$HEAD_REF" != "$AUTO_LAND_BRANCH" ] || [ "$PR_AUTHOR" != "$AUTO_LAND_AUTHOR" ] || [ "$HEAD_REPO" != "$REPO" ]; then
             outcome="Only Weblate's PR is merged automatically. A person will review and merge this one."
           elif [ "$(git rev-parse pr-head)" != "$HEAD_SHA" ]; then
             outcome="The PR changed after this run started, so nothing was merged. The next run will check it."
@@ -207,11 +212,11 @@ jobs:
 
       - name: Post the review comment
         run: |
-          args=(--verdict review-verdict.json --agent-status "$(cat agent-status.txt)" --outcome "$(cat outcome.txt)")
+          args=(--verdict review-verdict.json --agent-status "$(head -c 300 agent-status.txt)" --outcome "$(cat outcome.txt)")
           if [ -f meaning-entries.json ]; then
             args+=(--meaning-entries meaning-entries.json --meaning-findings meaning-findings.json)
           fi
-          python3 scripts/review_comment.py "${args[@]}" > comment.md
+          python3 scripts/review_comment.py "${args[@]}" | head -c 60000 > comment.md
           # Edit this workflow's own comment (found by its marker), else create it.
           id="$(gh api "repos/${REPO}/issues/${PR}/comments" --paginate \
             -q '[.[] | select(.body | contains("<!-- weblate-review -->")) | .id] | last // empty')"
