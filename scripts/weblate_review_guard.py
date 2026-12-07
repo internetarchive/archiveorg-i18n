@@ -27,7 +27,8 @@ import sys
 
 # Same shape as FILE_RE in validate_translations.py, minus folders that hold code.
 _CATALOG_RE = re.compile(r"^([A-Za-z0-9_-]+)/[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]+)*\.xlf$")
-_CODE_FOLDERS = {"scripts", "node_modules"}
+# Add a project here when it gets its own folder (petabox later).
+_PROJECTS = {"offshoot", "elements"}
 
 SAFE = "safe"
 REJECT = "reject"
@@ -50,7 +51,7 @@ def parse_verdict(raw: str) -> str:
 
 def is_catalog(path: str) -> bool:
     match = _CATALOG_RE.match(path)
-    return bool(match) and match.group(1) not in _CODE_FOLDERS
+    return bool(match) and match.group(1) in _PROJECTS
 
 
 def non_catalog_files(changed_files) -> list[str]:

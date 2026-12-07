@@ -122,6 +122,9 @@ jobs:
           if [ ! -f review-verdict.json ]; then
             echo '{"verdict":"unknown","summary":"The review agent did not produce a verdict."}' > review-verdict.json
           fi
+          if [ "${{ steps.collect.outcome }}" != "success" ]; then
+            echo "Agent review did not run, collecting the translations failed." > agent-status.txt
+          fi
           [ -f agent-status.txt ] || echo ran > agent-status.txt
           cat review-verdict.json
 
@@ -177,7 +180,7 @@ jobs:
       - name: Fetch the PR head as DATA and list the changed files
         run: |
           git fetch origin "pull/${PR}/head:pr-head"
-          git diff --name-only "origin/${BASE_REF}...pr-head" > changed-files.txt
+          git diff --name-only --no-renames "origin/${BASE_REF}...pr-head" > changed-files.txt
           cat changed-files.txt
 
       - name: Decide whether this PR can land
@@ -209,7 +212,14 @@ jobs:
             args+=(--meaning-entries meaning-entries.json --meaning-findings meaning-findings.json)
           fi
           python3 scripts/review_comment.py "${args[@]}" > comment.md
-          gh pr comment "$PR" --body-file comment.md --edit-last --create-if-none
+          # Edit this workflow's own comment (found by its marker), else create it.
+          id="$(gh api "repos/${REPO}/issues/${PR}/comments" --paginate \
+            -q '[.[] | select(.body | contains("<!-- weblate-review -->")) | .id] | last // empty')"
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${REPO}/issues/comments/${id}" -F body=@comment.md > /dev/null
+          else
+            gh pr comment "$PR" --body-file comment.md
+          fi
 
       - name: Land the PR (merge commit)
         if: steps.decide.outputs.land == 'true'

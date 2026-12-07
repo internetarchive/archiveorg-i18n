@@ -18,6 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import meaning_check as mc  # noqa: E402
 
 
+MARKER = "<!-- weblate-review -->"
+
+
 def load_verdict(path: Path) -> dict:
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -32,7 +35,7 @@ def build(verdict: dict, agent_status: str, meaning: str, outcome: str) -> str:
     name = str(verdict.get("verdict", "unknown")).strip().lower()
     if name not in {"safe", "reject", "unknown"}:
         name = "unknown"
-    lines = [f"### Translation review: `{name}`", ""]
+    lines = [MARKER, f"### Translation review: `{name}`", ""]
     if agent_status != "ran":
         lines += [f"_{mc._cell(agent_status, 200)}_", ""]
     summary = mc._cell(verdict.get("summary", ""), 400)
@@ -64,12 +67,15 @@ def main(argv=None) -> int:
 
     meaning = ""
     if args.agent_status == "ran" and args.meaning_entries and args.meaning_entries.exists():
-        doc = json.loads(args.meaning_entries.read_text(encoding="utf-8"))
-        if doc.get("checked"):
-            findings = None
-            if args.meaning_findings:
-                findings = mc.load_findings(args.meaning_findings, doc["entries"])
-            meaning = mc.render(doc, findings)
+        try:
+            doc = json.loads(args.meaning_entries.read_text(encoding="utf-8"))
+            if doc.get("checked"):
+                findings = None
+                if args.meaning_findings:
+                    findings = mc.load_findings(args.meaning_findings, doc["entries"])
+                meaning = mc.render(doc, findings)
+        except Exception:
+            meaning = "#### Meaning check (report-only)\n\nThe meaning check results couldn't be read. This doesn't block the PR.\n"
     sys.stdout.write(build(load_verdict(args.verdict), args.agent_status, meaning, args.outcome))
     return 0
 

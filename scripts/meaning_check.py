@@ -105,8 +105,12 @@ def _cell(value, limit: int = FIELD_LIMIT) -> str:
     text = " ".join(str(value).split())
     if len(text) > limit:
         text = text[: limit - 1] + "…"
-    return (text.replace("\\", "\\\\").replace("|", "\\|").replace("`", "'")
-            .replace("<", "&lt;").replace(">", "&gt;").replace("@", "@​"))
+    text = text.replace("\\", "\\\\")
+    for ch in "[]()!*_~#|":
+        text = text.replace(ch, "\\" + ch)
+    text = text.replace("://", ":\u200b//")
+    return (text.replace("`", "'").replace("<", "&lt;").replace(">", "&gt;")
+            .replace("@", "@\u200b"))
 
 
 def load_findings(path: Path, entries: list[dict]) -> list[dict] | None:
