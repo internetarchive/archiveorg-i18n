@@ -89,33 +89,62 @@ jobs:
           python3 scripts/meaning_check.py extract --base "origin/${BASE_REF}" --head pr-head --max 400 --out meaning-entries.json
           echo "count=$(python3 -c 'import json; print(json.load(open("meaning-entries.json"))["checked"])')" >> "$GITHUB_OUTPUT"
 
+      # The checkout left its token in .git/config. Remove it before any agent runs.
+      - name: Drop the checkout credentials
+        run: git config --local --unset-all http.https://github.com/.extraheader || true
+
       - name: Say the agent was skipped (no credential)
         if: env.HAS_AGENT_TOKEN != 'true'
         run: |
           echo "Agent review skipped, the CLAUDE_CODE_OAUTH_TOKEN secret isn't set on this repo." > agent-status.txt
 
+      # The agents get Read inside the workspace, Glob, Grep, and Write to their one
+      # output file, nothing else. No acceptEdits, so nothing else is writable. The
+      # deny list also blocks the runner's dotfiles, the action's temp and tool dirs
+      # and .git. The printer runs from the base branch's committed copy, not the
+      # working tree the agent can reach.
       - name: Abuse review (agent; writes review-verdict.json only)
+        id: abuse
         if: env.HAS_AGENT_TOKEN == 'true'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           prompt: "@weblate-review-instructions.md"
-          claude_args: "--max-turns 25 --model claude-sonnet-5 --permission-mode acceptEdits --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/**)"
+          claude_args: |
+            --max-turns 25 --model claude-sonnet-5
+            --allowedTools "Read(/${{ github.workspace }}/**),Glob,Grep,Write(review-verdict.json)"
+            --disallowedTools "Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/runner/.*),Read(//home/runner/.*/**),Read(//home/runner/runners/**),Read(//home/runner/work/_*/**),Read(.git/**)"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # The job's own read-only token, so the action skips its GitHub App token
           # exchange (which fails under pull_request_target). A prompt-injected agent
           # still can't write, comment or merge.
           github_token: ${{ github.token }}
 
+      # Tool name and file path only: the logs are public and the rest of a call can
+      # quote translation text.
+      - name: List tool calls the abuse review was denied
+        if: always() && steps.abuse.outputs.execution_file != ''
+        run: git show "origin/${BASE_REF}:scripts/print_denials.py" | python3 - "${{ steps.abuse.outputs.execution_file }}"
+
       - name: Meaning check (agent; writes meaning-findings.json only)
+        id: meaning
         if: env.HAS_AGENT_TOKEN == 'true' && steps.collect.outputs.count != '0'
         continue-on-error: true
         uses: anthropics/claude-code-action@v1
         with:
           prompt: "@meaning-check-instructions.md"
-          claude_args: "--max-turns 40 --model claude-sonnet-5 --permission-mode acceptEdits --disallowedTools Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/**)"
+          claude_args: |
+            --max-turns 40 --model claude-sonnet-5
+            --allowedTools "Read(/${{ github.workspace }}/**),Glob,Grep,Write(meaning-findings.json)"
+            --disallowedTools "Bash,WebFetch,WebSearch,Read(//proc/**),Read(//etc/**),Read(//home/runner/.*),Read(//home/runner/.*/**),Read(//home/runner/runners/**),Read(//home/runner/work/_*/**),Read(.git/**)"
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           github_token: ${{ github.token }}
+
+      # Tool name and file path only: the logs are public and the rest of a call can
+      # quote translation text.
+      - name: List tool calls the meaning check was denied
+        if: always() && steps.meaning.outputs.execution_file != ''
+        run: git show "origin/${BASE_REF}:scripts/print_denials.py" | python3 - "${{ steps.meaning.outputs.execution_file }}"
 
       - name: Record "unknown" if the agent produced no verdict
         if: always()
