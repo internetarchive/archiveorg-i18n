@@ -21,7 +21,7 @@ Check **every** entry. Don't stop early or sample.
 Each entry has:
 - `key`: an id like `"es:offshoot:s7f59f507e02a2f38"`. Copy it exactly into your findings.
 - `lang`: the language code.
-- `project`: `offshoot` or `elements`.
+- `project`: `offshoot`, `elements` or `collection-browser`.
 - `source`: the English. `{...}` marks a code placeholder, so leave it alone.
 - `translation`: the text to check.
 

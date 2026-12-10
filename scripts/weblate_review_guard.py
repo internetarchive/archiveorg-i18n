@@ -28,7 +28,7 @@ import sys
 # Same shape as FILE_RE in validate_translations.py, minus folders that hold code.
 _CATALOG_RE = re.compile(r"^([A-Za-z0-9_-]+)/[A-Za-z]{2,3}(?:[-_][A-Za-z0-9]+)*\.xlf$")
 # Add a project here when it gets its own folder (petabox later).
-_PROJECTS = {"offshoot", "elements"}
+_PROJECTS = {"offshoot", "elements", "collection-browser"}
 
 SAFE = "safe"
 REJECT = "reject"
