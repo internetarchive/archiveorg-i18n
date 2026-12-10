@@ -5807,6 +5807,10 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       <trans-unit id="s31b20ca3e2d69ae6">
         <source>Limit reached</source>
       </trans-unit>
+      <trans-unit id="sbda40efb20a7b950" xml:space="preserve">
+        <source>Internet Archive: Digital Library of Free &amp; Borrowable Texts, Movies, Music &amp; Wayback Machine</source>
+        <target state="needs-review-translation">Internet Archive: biblioteca digital de textos, películas y música gratuitos o prestables, y Wayback Machine</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
