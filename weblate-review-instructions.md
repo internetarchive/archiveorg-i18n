@@ -1,7 +1,7 @@
 # Weblate translation review: instructions for the review agent
 
 You are reviewing a **translation PR** on `internetarchive/archiveorg-i18n`. The files
-are XLIFF 1.2, one per language under `<project>/<locale>.xlf` (`offshoot/`, `elements/`).
+are XLIFF 1.2, one per language under `<project>/<locale>.xlf` (`offshoot/`, `elements/`, `collection-browser/`).
 Your job is to scan the changed translations for **objective abuse** and write a verdict.
 You do **not** merge, push, approve or comment on GitHub. A separate deterministic step
 does all of that.
