@@ -6116,6 +6116,10 @@ You cannot re-use a screenname once it has been changed.</source>
         <source>Limit reached</source>
 <target state="needs-review-translation">Limite atteinte</target>
       </trans-unit>
+      <trans-unit id="sbda40efb20a7b950" xml:space="preserve">
+        <source>Internet Archive: Digital Library of Free &amp; Borrowable Texts, Movies, Music &amp; Wayback Machine</source>
+        <target state="needs-review-translation">Internet Archive : bibliothèque numérique de textes, films et musique gratuits ou empruntables, et Wayback Machine</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
