@@ -1097,10 +1097,6 @@ You cannot re-use a screenname once it has been changed.</source>
         <source>Skin preview</source>
         <target state="translated">Aperçu du skin</target>
       </trans-unit>
-      <trans-unit id="s001271ba5473646e" xml:space="preserve">
-        <source>Try this skin in Webamp</source>
-        <target state="translated">Essayer ce skin dans Webamp</target>
-      </trans-unit>
       <trans-unit id="s945ef524b62461fb" xml:space="preserve">
         <source>This skin will now apply to audio items site-wide. Browse to any audio item to see it.</source>
         <target state="translated">Ce skin s’appliquera désormais aux éléments audio sur tout le site. Ouvrez un élément audio pour le voir.</target>
@@ -4674,18 +4670,6 @@ You cannot re-use a screenname once it has been changed.</source>
         <source>Close player</source>
         <target state="needs-review-translation">Fermer le lecteur</target>
       </trans-unit>
-      <trans-unit id="s2bd632cf76189f62">
-        <source>Back 10 seconds</source>
-        <target state="needs-review-translation">Reculer de 10 secondes</target>
-      </trans-unit>
-      <trans-unit id="s4ca8f4586d742691">
-        <source>Previous show</source>
-        <target state="needs-review-translation">Concert précédent</target>
-      </trans-unit>
-      <trans-unit id="s456ee30d42a014f1">
-        <source>Next show</source>
-        <target state="needs-review-translation">Concert suivant</target>
-      </trans-unit>
       <trans-unit id="s5b528a7f6c0c40af">
         <source>Volume</source>
         <target state="needs-review-translation">Volume</target>
@@ -4705,10 +4689,6 @@ You cannot re-use a screenname once it has been changed.</source>
       <trans-unit id="sc7637275f670c938">
         <source>Queue</source>
         <target state="needs-review-translation">File d’attente</target>
-      </trans-unit>
-      <trans-unit id="sb271658a42f4c01a">
-        <source>Press Alt with the Up or Down arrow key to move a track.</source>
-        <target state="needs-review-translation">Appuyez sur Alt avec la flèche Haut ou Bas pour déplacer un morceau.</target>
       </trans-unit>
       <trans-unit id="s2c5456f83274077c">
         <source>Recently Played</source>
@@ -5822,10 +5802,6 @@ You cannot re-use a screenname once it has been changed.</source>
         <source>Alphabetical</source>
         <target state="needs-review-translation">Ordre alphabétique</target>
       </trans-unit>
-      <trans-unit id="s7398190cc5a68217">
-        <source>Most Popular</source>
-        <target state="needs-review-translation">Les plus populaires</target>
-      </trans-unit>
       <trans-unit id="sa6f2645578b2d2bc">
         <source>Year</source>
         <target state="needs-review-translation">Année</target>
@@ -6044,10 +6020,6 @@ You cannot re-use a screenname once it has been changed.</source>
         <source>Full catalog record</source>
         <target state="needs-review-translation">Notice catalographique complète</target>
       </trans-unit>
-      <trans-unit id="sfd1ae285071972da">
-        <source>Flat</source>
-        <target state="needs-review-translation">Neutre</target>
-      </trans-unit>
       <trans-unit id="s9366a70f67b6e877">
         <source>Enhanced</source>
         <target state="needs-review-translation">Amélioré</target>
@@ -6061,7 +6033,7 @@ You cannot re-use a screenname once it has been changed.</source>
         <target state="needs-review-translation">Audio spatial</target>
       </trans-unit>
       <trans-unit id="sc14fb9a22a24f969">
-        <source>Equalizer presets: <x id="0" equiv-text="${activePreset.name}"/></source>
+        <source>Equalizer presets: <x id="0" equiv-text="${current.name}"/></source>
         <target state="needs-review-translation">Préréglages de l’égaliseur : <x id="0" equiv-text="${activePreset.name}"/></target>
       </trans-unit>
       <trans-unit id="s9e8c6564be30113f">
@@ -6115,6 +6087,158 @@ You cannot re-use a screenname once it has been changed.</source>
       <trans-unit id="s31b20ca3e2d69ae6">
         <source>Limit reached</source>
         <target state="needs-review-translation">Limite atteinte</target>
+      </trans-unit>
+      <trans-unit id="sbda40efb20a7b950" xml:space="preserve">
+        <source>Internet Archive: Digital Library of Free &amp; Borrowable Texts, Movies, Music &amp; Wayback Machine</source>
+      </trans-unit>
+      <trans-unit id="s6123ea846b46a029" xml:space="preserve">
+        <source>Stream playlist</source>
+      </trans-unit>
+      <trans-unit id="s1379936da729e517" xml:space="preserve">
+        <source>Item image</source>
+      </trans-unit>
+      <trans-unit id="s41ce496a37ba0177" xml:space="preserve">
+        <source>That does not look like an item. Try an identifier, or paste an archive.org item address.</source>
+      </trans-unit>
+      <trans-unit id="s7cd9affb8429e5d1" xml:space="preserve">
+        <source>The item you named.</source>
+      </trans-unit>
+      <trans-unit id="s507316d0c3463394" xml:space="preserve">
+        <source>Movies</source>
+      </trans-unit>
+      <trans-unit id="s5894e3b802123866" xml:space="preserve">
+        <source>Embed preview</source>
+      </trans-unit>
+      <trans-unit id="safa5a050de852145" xml:space="preserve">
+        <source>Each frame is an iframe on this same host, which is how a third party embeds an item. A mediatype reaches more than one theater, so the tabs group by mediatype and each frame names the facts the dispatch actually branched on.</source>
+      </trans-unit>
+      <trans-unit id="s050781129a03d8b0" xml:space="preserve">
+        <source>Any item</source>
+      </trans-unit>
+      <trans-unit id="h392d7448a456ca29" xml:space="preserve">
+        <source>A <x id="0" equiv-text="&lt;code&gt;${mediatype}&lt;/code&gt;"/> item reaches these theaters,
+                  depending on what else it has.</source>
+      </trans-unit>
+      <trans-unit id="h89251e7ab2ebe1e0" xml:space="preserve">
+        <source>A <x id="0" equiv-text="&lt;code&gt;${mediatype}&lt;/code&gt;"/> item reaches one theater.</source>
+      </trans-unit>
+      <trans-unit id="s5867f303e2200802" xml:space="preserve">
+        <source>Theater</source>
+      </trans-unit>
+      <trans-unit id="h1e671e53143b01b4" xml:space="preserve">
+        <source>Awkward <x id="0" equiv-text="&lt;code&gt;${mediatype}&lt;/code&gt;"/> items, which are about
+                  what the embed does rather than which theater it picks.</source>
+      </trans-unit>
+      <trans-unit id="sce0ca71328012aa8" xml:space="preserve">
+        <source>Edge case</source>
+      </trans-unit>
+      <trans-unit id="sc018cb096fc5fca3" xml:space="preserve">
+        <source>Hide options</source>
+      </trans-unit>
+      <trans-unit id="s0c980cb5487bec8a" xml:space="preserve">
+        <source>Show options</source>
+      </trans-unit>
+      <trans-unit id="s655bc650a94b521e" xml:space="preserve">
+        <source>Shown as</source>
+      </trans-unit>
+      <trans-unit id="s8513ea3ede82daa7" xml:space="preserve">
+        <source>A sidebar or a feed, where the embed is thumbnail-sized</source>
+      </trans-unit>
+      <trans-unit id="s62271e9a9f159c89" xml:space="preserve">
+        <source>The size our own share panel copies to the clipboard</source>
+      </trans-unit>
+      <trans-unit id="s4eeaa4e6f0cb6946" xml:space="preserve">
+        <source>A content column, where the theater has room to read</source>
+      </trans-unit>
+      <trans-unit id="sdfef4f9ce9ebb93f" xml:space="preserve">
+        <source>Card</source>
+      </trans-unit>
+      <trans-unit id="s5898b87573b86187" xml:space="preserve">
+        <source>560 x 384</source>
+      </trans-unit>
+      <trans-unit id="s612d9b0b98d451a7" xml:space="preserve">
+        <source>800 x 549</source>
+      </trans-unit>
+      <trans-unit id="s7b73f77b9078adce" xml:space="preserve">
+        <source>Frame width</source>
+      </trans-unit>
+      <trans-unit id="s946cee58ee96080e" xml:space="preserve">
+        <source>Item identifier or address</source>
+      </trans-unit>
+      <trans-unit id="secb4d7e248f3fa5f" xml:space="preserve">
+        <source>For example goody, or an archive.org item address.</source>
+      </trans-unit>
+      <trans-unit id="s521e1dfe8f41e3a9" xml:space="preserve">
+        <source>Show it</source>
+      </trans-unit>
+      <trans-unit id="sd829b6587e2081af" xml:space="preserve">
+        <source>An item that is not there must say so, rather than spinning forever inside somebody else’s page.</source>
+      </trans-unit>
+      <trans-unit id="sf653132a496185e8" xml:space="preserve">
+        <source>Try a missing identifier</source>
+      </trans-unit>
+      <trans-unit id="s7f0186dd4a6258d4" xml:space="preserve">
+        <source>Name an item above and it will be drawn here.</source>
+      </trans-unit>
+      <trans-unit id="s1dc1f7eb22c8b93b" xml:space="preserve">
+        <source>mediatype</source>
+      </trans-unit>
+      <trans-unit id="s28475f88f42fd020" xml:space="preserve">
+        <source>metadata</source>
+      </trans-unit>
+      <trans-unit id="s69f800801812a5f0" xml:space="preserve">
+        <source>files</source>
+      </trans-unit>
+      <trans-unit id="s6f4743b8bc5b4eb2" xml:space="preserve">
+        <source>request</source>
+      </trans-unit>
+      <trans-unit id="s89fdee8af4c8fc56" xml:space="preserve">
+        <source>Checking which theater this routes to…</source>
+      </trans-unit>
+      <trans-unit id="s8f5c545858970e21" xml:space="preserve">
+        <source>Could not tell which theater this routes to.</source>
+      </trans-unit>
+      <trans-unit id="s80c9557e939fb13a" xml:space="preserve">
+        <source>The dispatch shows no player for this item.</source>
+      </trans-unit>
+      <trans-unit id="sed68ac8408fca914" xml:space="preserve">
+        <source>Routes to</source>
+      </trans-unit>
+      <trans-unit id="sa6d51e15cd0b1ed9" xml:space="preserve">
+        <source>expected</source>
+      </trans-unit>
+      <trans-unit id="s94372db3b7ec7ac1" xml:space="preserve">
+        <source>This item no longer demonstrates the theater it is listed under.</source>
+      </trans-unit>
+      <trans-unit id="sf0cab2483f66aa2e" xml:space="preserve">
+        <source>Custom</source>
+      </trans-unit>
+      <trans-unit id="s11326fd2590f4e5e" xml:space="preserve">
+        <source>Default</source>
+      </trans-unit>
+      <trans-unit id="s246642766d8ff96d" xml:space="preserve">
+        <source>Bass Boost</source>
+      </trans-unit>
+      <trans-unit id="s5a9a5c8cb6d5b3d0" xml:space="preserve">
+        <source>Treble Boost</source>
+      </trans-unit>
+      <trans-unit id="sf10462929507fd3e" xml:space="preserve">
+        <source>Vocal</source>
+      </trans-unit>
+      <trans-unit id="scaa6172bef74e234" xml:space="preserve">
+        <source>Rock</source>
+      </trans-unit>
+      <trans-unit id="s97ce9b5da3bf3a8e" xml:space="preserve">
+        <source>Classical</source>
+      </trans-unit>
+      <trans-unit id="s91211454268d008d" xml:space="preserve">
+        <source>Press Alt with the Up or Down arrow key on a show or a track queued on its own to move it.</source>
+      </trans-unit>
+      <trans-unit id="s6cd3795cb47093fa" xml:space="preserve">
+        <source>Open player</source>
+      </trans-unit>
+      <trans-unit id="sfad3008557c9a629" xml:space="preserve">
+        <source>Most Played</source>
       </trans-unit>
     </body>
   </file>
