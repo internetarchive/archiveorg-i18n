@@ -24,7 +24,7 @@
 </trans-unit>
 <trans-unit id="sbda40efb20a7b950">
   <source>Internet Archive: Digital Library of Free &amp; Borrowable Texts, Movies, Music &amp; Wayback Machine</source>
-<target state="needs-review-translation">Internet Archive: Digitale Bibliothek mit kostenlosen und ausleihbaren Texten, Filmen, Musik &amp; Wayback Machine</target>
+<target state="needs-review-translation">Internet Archive: Digitale Bibliothek mit kostenlosen und ausleihbaren Texten, Filmen, Musik und Wayback Machine</target>
 </trans-unit>
 <trans-unit id="s31959e0960714f93">
   <source>Change Account Settings</source>
@@ -486,7 +486,7 @@ Ein Anzeigename kann nach einer Änderung nicht erneut verwendet werden.</target
 </trans-unit>
 <trans-unit id="s1599e071b3ae935b">
   <source>Download &amp; Streaming</source>
-<target state="needs-review-translation">Download &amp; Streaming</target>
+<target state="needs-review-translation">Download und Streaming</target>
 </trans-unit>
 <trans-unit id="s0fd52bb7c4c95c21">
   <source>Free </source>
@@ -1475,7 +1475,7 @@ Ein Anzeigename kann nach einer Änderung nicht erneut verwendet werden.</target
 </trans-unit>
 <trans-unit id="s199253606f898d2e">
   <source>Free Borrow &amp; Streaming</source>
-<target state="needs-review-translation">Kostenlose Ausleihe &amp; Streaming</target>
+<target state="needs-review-translation">Kostenlose Ausleihe und Streaming</target>
 </trans-unit>
 <trans-unit id="sf4405ad1239e0235">
   <source>Free Download, Borrow, and Streaming</source>
@@ -1846,7 +1846,7 @@ Ein Anzeigename kann nach einer Änderung nicht erneut verwendet werden.</target
 </trans-unit>
 <trans-unit id="sac0a39bad87e2b9a">
   <source>Founder &amp; Digital Librarian</source>
-<target state="needs-review-translation">Gründer &amp; digitaler Bibliothekar</target>
+<target state="needs-review-translation">Gründer und digitaler Bibliothekar</target>
 </trans-unit>
 <trans-unit id="seaa98a7a3156d82b">
   <source>A Message from Internet Archive Founder, <x id="0" equiv-text="${founderName}"/></source>
@@ -5386,7 +5386,7 @@ Ein Anzeigename kann nach einer Änderung nicht erneut verwendet werden.</target
 </trans-unit>
 <trans-unit id="sf64208bbdcc96cf5">
   <source>Save &amp; Share</source>
-<target state="needs-review-translation">Speichern &amp; Teilen</target>
+<target state="needs-review-translation">Speichern und Teilen</target>
 </trans-unit>
 <trans-unit id="s04fc482b8cda8272">
   <source>Click here to add a list.</source>
