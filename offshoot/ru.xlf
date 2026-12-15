@@ -200,7 +200,7 @@
 </trans-unit>
 <trans-unit id="sa7e10634a719b8fc">
   <source>Email me a verification code</source>
-<target state="needs-review-translation">Отправить мне код подтверждения по электронной почте</target>
+<target state="needs-review-translation">Получить код подтверждения по почте</target>
 </trans-unit>
 <trans-unit id="s12145ebf8c3f32b4">
   <source>Enter your Internet Archive password</source>
@@ -311,7 +311,7 @@ You cannot re-use a screenname once it has been changed.</source>
 </trans-unit>
 <trans-unit id="sf981c5e41a366e5f">
   <source>Email me a code to log in</source>
-<target state="needs-review-translation">Отправить мне код для входа по электронной почте</target>
+<target state="needs-review-translation">Получить код входа по почте</target>
 </trans-unit>
 <trans-unit id="sf6e1665c7022a1f8">
   <source>Password</source>
@@ -367,7 +367,7 @@ You cannot re-use a screenname once it has been changed.</source>
 </trans-unit>
 <trans-unit id="sae0c9aea928e504e">
   <source>Email me a code to sign in</source>
-<target state="needs-review-translation">Отправить мне код для входа по электронной почте</target>
+<target state="needs-review-translation">Получить код входа по почте</target>
 </trans-unit>
 <trans-unit id="s23415eabcdf848c4">
   <source>Authorization error: You can't log into this app because it isn't configured correctly. Please contact the app's developer if the problem persists. (Error: missing redirect_uri)</source>
@@ -406,7 +406,7 @@ You cannot re-use a screenname once it has been changed.</source>
 </trans-unit>
 <trans-unit id="sadad7cea923d88d0">
   <source>Email me a code to sign up</source>
-<target state="needs-review-translation">Отправить мне код для регистрации по электронной почте</target>
+<target state="needs-review-translation">Получить код регистрации по почте</target>
 </trans-unit>
 <trans-unit id="s063a6810e6c93b6e">
   <source>Sorry, we were unable to sign you up at this time.</source>
