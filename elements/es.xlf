@@ -1321,6 +1321,7 @@
       </trans-unit>
       <trans-unit id="sd8729bf51bf12596" xml:space="preserve">
         <source>List name*</source>
+        <target state="translated">Nombre de la lista</target>
       </trans-unit>
       <trans-unit id="s63d894b1ddb06289" xml:space="preserve">
         <source>Description</source>
