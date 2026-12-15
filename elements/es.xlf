@@ -1341,6 +1341,9 @@
       <trans-unit id="s2c8189544e3ea679" xml:space="preserve">
         <source>Retry</source>
       </trans-unit>
+      <trans-unit id="s136b487574b7380c" xml:space="preserve">
+        <source>We couldn't load Google reCAPTCHA, which we use to check card donations. Please allow google.com and gstatic.com, then reload the page. You can also donate with another payment method.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
