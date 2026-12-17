@@ -5794,10 +5794,6 @@ You cannot re-use a screenname once it has been changed.</source>
         <source>Sort</source>
         <target state="needs-review-translation">Trier</target>
       </trans-unit>
-      <trans-unit id="s96707791ce5d221e">
-        <source>Popularity</source>
-        <target state="needs-review-translation">Popularité</target>
-      </trans-unit>
       <trans-unit id="s8ef68997a0ad0fb3">
         <source>Alphabetical</source>
         <target state="needs-review-translation">Ordre alphabétique</target>
@@ -5819,7 +5815,7 @@ You cannot re-use a screenname once it has been changed.</source>
         <target state="needs-review-translation">Filtrer par année</target>
       </trans-unit>
       <trans-unit id="sa76539707f54b1b6">
-        <source>Filter by <x id="0" equiv-text="${option.label}"/></source>
+        <source>Filter by <x id="0" equiv-text="${letter}"/></source>
         <target state="needs-review-translation">Filtrer par <x id="0" equiv-text="${option.label}"/></target>
       </trans-unit>
       <trans-unit id="s22759aae8f547d20">
@@ -6228,17 +6224,11 @@ You cannot re-use a screenname once it has been changed.</source>
       <trans-unit id="scaa6172bef74e234" xml:space="preserve">
         <source>Rock</source>
       </trans-unit>
-      <trans-unit id="s97ce9b5da3bf3a8e" xml:space="preserve">
-        <source>Classical</source>
-      </trans-unit>
       <trans-unit id="s91211454268d008d" xml:space="preserve">
         <source>Press Alt with the Up or Down arrow key on a show or a track queued on its own to move it.</source>
       </trans-unit>
       <trans-unit id="s6cd3795cb47093fa" xml:space="preserve">
         <source>Open player</source>
-      </trans-unit>
-      <trans-unit id="sfad3008557c9a629" xml:space="preserve">
-        <source>Most Played</source>
       </trans-unit>
       <trans-unit id="sca21a521534aba1c" xml:space="preserve">
         <source>This page is for Internet Archive staff</source>
@@ -6248,6 +6238,36 @@ You cannot re-use a screenname once it has been changed.</source>
       </trans-unit>
       <trans-unit id="sf2c8e283563f3dc3" xml:space="preserve">
         <source>Go to the archive.org home page</source>
+      </trans-unit>
+      <trans-unit id="s9d94e29713450664" xml:space="preserve">
+        <source>Upload a recording</source>
+      </trans-unit>
+      <trans-unit id="s1e5e13d09565bf15" xml:space="preserve">
+        <source>Original collection data page</source>
+      </trans-unit>
+      <trans-unit id="s0c28292b67788a3b" xml:space="preserve">
+        <source>Loading show count</source>
+      </trans-unit>
+      <trans-unit id="s7398190cc5a68217" xml:space="preserve">
+        <source>Most Popular</source>
+      </trans-unit>
+      <trans-unit id="s73a48b0a14549ea2" xml:space="preserve">
+        <source>Popular This Week</source>
+      </trans-unit>
+      <trans-unit id="s74dea8806e19236b" xml:space="preserve">
+        <source>Newest</source>
+      </trans-unit>
+      <trans-unit id="sc6b5ba8e2c8c81ae" xml:space="preserve">
+        <source>Oldest</source>
+      </trans-unit>
+      <trans-unit id="s7337a1ce507b01c6" xml:space="preserve">
+        <source>Top Rated</source>
+      </trans-unit>
+      <trans-unit id="s4aca2b562c6e36ed" xml:space="preserve">
+        <source>Loading shows from archive.org...</source>
+      </trans-unit>
+      <trans-unit id="s3bded92273406c94" xml:space="preserve">
+        <source>No recordings from this day in history - yet.</source>
       </trans-unit>
     </body>
   </file>
