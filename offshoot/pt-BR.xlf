@@ -6324,6 +6324,15 @@ Não é possível reutilizar um nome de exibição depois que ele é alterado.</
   <source> </source>
   <note from="lit-localize">Separates the sentences of the upload button's helper text.</note>
 </trans-unit>
+<trans-unit id="sca21a521534aba1c" xml:space="preserve">
+  <source>This page is for Internet Archive staff</source>
+</trans-unit>
+<trans-unit id="sd6e4f3d25047a177" xml:space="preserve">
+  <source>You need an @archive.org account to see it.</source>
+</trans-unit>
+<trans-unit id="sf2c8e283563f3dc3" xml:space="preserve">
+  <source>Go to the archive.org home page</source>
+</trans-unit>
 </body>
 </file>
 </xliff>
