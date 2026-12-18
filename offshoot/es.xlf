@@ -6194,6 +6194,12 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       <trans-unit id="s047026b5959aac41" xml:space="preserve">
         <source>No shows match these filters.</source>
       </trans-unit>
+      <trans-unit id="sdd918814e0c2b259" xml:space="preserve">
+        <source>5 stars</source>
+      </trans-unit>
+      <trans-unit id="s67f8ed5aa656c3f0" xml:space="preserve">
+        <source>No recordings available for <x id="0" equiv-text="${label}"/></source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
