@@ -3486,10 +3486,6 @@ You cannot re-use a screenname once it has been changed.</source>
   <source>Classic Mode</source>
 <target state="needs-review-translation">Классический режим</target>
 </trans-unit>
-<trans-unit id="s2e6491be08f1d855">
-  <source>Open LMA Concert Browser</source>
-<target state="needs-review-translation">Открыть обозреватель концертов LMA</target>
-</trans-unit>
 <trans-unit id="s52ca96ec991c87b7">
   <source>LMA Concert Browser</source>
 <target state="needs-review-translation">Обозреватель концертов LMA</target>
@@ -3639,7 +3635,7 @@ You cannot re-use a screenname once it has been changed.</source>
 <target state="needs-review-translation">1 исполнитель</target>
 </trans-unit>
 <trans-unit id="s851f856033f54f1d">
-  <source><x id="0" equiv-text="${count.toLocaleString()}"/> artists</source>
+  <source><x id="0" equiv-text="${formatted}"/> artists</source>
 <target state="needs-review-translation">Исполнителей: <x id="0" equiv-text="${count.toLocaleString()}"/></target>
 </trans-unit>
 <trans-unit id="s8a94b1516d5908e1">
@@ -4386,7 +4382,7 @@ You cannot re-use a screenname once it has been changed.</source>
 <target state="needs-review-translation">Доступные URL страницы</target>
 </trans-unit>
 <trans-unit id="s57c396d2ec12a3a6">
-  <source>Use <x id="0" equiv-text="${identifier}"/></source>
+  <source>Use <x id="0" equiv-text="${chipLabel(chip)}"/></source>
 <target state="needs-review-translation">Использовать <x id="0" equiv-text="${identifier}"/></target>
 </trans-unit>
 <trans-unit id="s68a5081ee6efe962">
@@ -6312,6 +6308,243 @@ You cannot re-use a screenname once it has been changed.</source>
 </trans-unit>
 <trans-unit id="s3bded92273406c94" xml:space="preserve">
   <source>No recordings from this day in history - yet.</source>
+</trans-unit>
+<trans-unit id="se253299d8c90f409" xml:space="preserve">
+  <source>Clear filters</source>
+</trans-unit>
+<trans-unit id="s59032b459b0ce979" xml:space="preserve">
+  <source>1 show.</source>
+</trans-unit>
+<trans-unit id="s7dd1199b16ee3373" xml:space="preserve">
+  <source><x id="0" equiv-text="${count.toLocaleString()}"/> shows.</source>
+</trans-unit>
+<trans-unit id="s56b2751a0abed11f" xml:space="preserve">
+  <source>Filters apply to shows</source>
+</trans-unit>
+<trans-unit id="s39aa357e510d0e2b" xml:space="preserve">
+  <source>Type a year, date, artist or venue for suggestions. Use Filters to browse.</source>
+</trans-unit>
+<trans-unit id="s0f1391bb72d53e18" xml:space="preserve">
+  <source>Search in</source>
+</trans-unit>
+<trans-unit id="s3321039971523968" xml:space="preserve">
+  <source>Filters, <x id="0" equiv-text="${count}"/> active</source>
+</trans-unit>
+<trans-unit id="sa8beb6b1182241ac" xml:space="preserve">
+  <source>Filters</source>
+</trans-unit>
+<trans-unit id="s83323cd924d4e8d0" xml:space="preserve">
+  <source>Search suggestions</source>
+</trans-unit>
+<trans-unit id="se5efb50e3f23fd10" xml:space="preserve">
+  <source>Search for "<x id="0" equiv-text="${suggestion.text}"/>"</source>
+</trans-unit>
+<trans-unit id="s7e388025be643d0d" xml:space="preserve">
+  <source>Enter</source>
+</trans-unit>
+<trans-unit id="sde990fbe58129d8b" xml:space="preserve">
+  <source>Edit filter <x id="0" equiv-text="${label}"/></source>
+</trans-unit>
+<trans-unit id="s0e38501a71659dcf" xml:space="preserve">
+  <source>All filters removed.</source>
+</trans-unit>
+<trans-unit id="s6613c27fb526d02f" xml:space="preserve">
+  <source>Filter added: <x id="0" equiv-text="${labels}"/>.</source>
+</trans-unit>
+<trans-unit id="sb5d6fa4aa47dfe80" xml:space="preserve">
+  <source>Filters added: <x id="0" equiv-text="${labels}"/>.</source>
+</trans-unit>
+<trans-unit id="s15677ff71f250716" xml:space="preserve">
+  <source>Browse concerts</source>
+</trans-unit>
+<trans-unit id="sca81470958a97fc4" xml:space="preserve">
+  <source>Filter by</source>
+</trans-unit>
+<trans-unit id="s6b45de6fb8be7547" xml:space="preserve">
+  <source>Filter artists</source>
+</trans-unit>
+<trans-unit id="s52a9ae5fd488eea6" xml:space="preserve">
+  <source>Filter years, or type a range like 1972-1974</source>
+</trans-unit>
+<trans-unit id="sb695c7fa14dd3a77" xml:space="preserve">
+  <source>Filter dates, or type one like 5/8/77</source>
+</trans-unit>
+<trans-unit id="s0a589abc3ddaa96c" xml:space="preserve">
+  <source>Filter venues, or type one</source>
+</trans-unit>
+<trans-unit id="se87d9c223c030be1" xml:space="preserve">
+  <source>Filter cities, or type one</source>
+</trans-unit>
+<trans-unit id="sa1d552d5001dea51" xml:space="preserve">
+  <source>Type a taper's name</source>
+</trans-unit>
+<trans-unit id="s3db7bfc29d30d5b9" xml:space="preserve">
+  <source>Show dates</source>
+</trans-unit>
+<trans-unit id="s50daf6744516816d" xml:space="preserve">
+  <source>Recording types</source>
+</trans-unit>
+<trans-unit id="sf059bd9bba26b5e9" xml:space="preserve">
+  <source>Minimum ratings</source>
+</trans-unit>
+<trans-unit id="sf99d4482e61dcd11" xml:space="preserve">
+  <source>Could not load this list.</source>
+</trans-unit>
+<trans-unit id="s2c8189544e3ea679" xml:space="preserve">
+  <source>Retry</source>
+</trans-unit>
+<trans-unit id="s9fed41038a1044bb" xml:space="preserve">
+  <source>Pick an artist, year, venue or another filter to list show dates.</source>
+</trans-unit>
+<trans-unit id="s1be236fede98f9dc" xml:space="preserve">
+  <source>Showing the earliest dates. Pick a year or month to see more.</source>
+</trans-unit>
+<trans-unit id="s7eae544eae942813" xml:space="preserve">
+  <source>Type a name above to add a taper filter.</source>
+</trans-unit>
+<trans-unit id="s472db6d238c0b161" xml:space="preserve">
+  <source>Nothing matches this filter.</source>
+</trans-unit>
+<trans-unit id="s7ca1b35789176fd3" xml:space="preserve">
+  <source>No values for these filters.</source>
+</trans-unit>
+<trans-unit id="sec832bde9dbaa73a" xml:space="preserve">
+  <source>Show results</source>
+</trans-unit>
+<trans-unit id="sb1c11d5ab341f744" xml:space="preserve">
+  <source>Show 1 show</source>
+</trans-unit>
+<trans-unit id="se9292d93d3b26334" xml:space="preserve">
+  <source>Show <x id="0" equiv-text="${count.toLocaleString()}"/> shows</source>
+</trans-unit>
+<trans-unit id="s8cda828dac449ea5" xml:space="preserve">
+  <source>Clear all</source>
+</trans-unit>
+<trans-unit id="saeb3fcd94a6365dc" xml:space="preserve">
+  <source>Soundboard</source>
+</trans-unit>
+<trans-unit id="sd5a4b41c6c883b03" xml:space="preserve">
+  <source>Audience</source>
+</trans-unit>
+<trans-unit id="s519ac76fabe6228c" xml:space="preserve">
+  <source>Matrix</source>
+</trans-unit>
+<trans-unit id="s356b907481ea1713" xml:space="preserve">
+  <source>Not year</source>
+</trans-unit>
+<trans-unit id="safddd5f8c0c5b820" xml:space="preserve">
+  <source>Not years</source>
+</trans-unit>
+<trans-unit id="s60b34c3c17dc35bd" xml:space="preserve">
+  <source>Years</source>
+</trans-unit>
+<trans-unit id="s7dc706c532e35a8c" xml:space="preserve">
+  <source>Not day</source>
+</trans-unit>
+<trans-unit id="se0955919920ee87d" xml:space="preserve">
+  <source>Day</source>
+</trans-unit>
+<trans-unit id="s9c9c6e157861f3ea" xml:space="preserve">
+  <source>Not date</source>
+</trans-unit>
+<trans-unit id="sd578781d07339e78" xml:space="preserve">
+  <source>Not month</source>
+</trans-unit>
+<trans-unit id="sb47daaf9e1c4a905" xml:space="preserve">
+  <source>Month</source>
+</trans-unit>
+<trans-unit id="s7fc2a77b8e70ecfb" xml:space="preserve">
+  <source>Not dates</source>
+</trans-unit>
+<trans-unit id="s504d83b92c9ed51e" xml:space="preserve">
+  <source>Dates</source>
+</trans-unit>
+<trans-unit id="sfa251e3af0f9c14c" xml:space="preserve">
+  <source><x id="0" equiv-text="${from}"/> to <x id="1" equiv-text="${to}"/></source>
+</trans-unit>
+<trans-unit id="scc4e219fc6aa7251" xml:space="preserve">
+  <source>Not artist</source>
+</trans-unit>
+<trans-unit id="s826308b39bcf0f8d" xml:space="preserve">
+  <source>Not venue</source>
+</trans-unit>
+<trans-unit id="s96d91ac246fd7abc" xml:space="preserve">
+  <source>Venue</source>
+</trans-unit>
+<trans-unit id="s86ae2a2d5ee65c59" xml:space="preserve">
+  <source>Not city</source>
+</trans-unit>
+<trans-unit id="s2468b69d10791c82" xml:space="preserve">
+  <source>City</source>
+</trans-unit>
+<trans-unit id="sef394ba94f25f99c" xml:space="preserve">
+  <source>Not taper</source>
+</trans-unit>
+<trans-unit id="sd22b17907d544435" xml:space="preserve">
+  <source>Taper</source>
+</trans-unit>
+<trans-unit id="sb73092800452492d" xml:space="preserve">
+  <source>Not recording</source>
+</trans-unit>
+<trans-unit id="seb8c7c11a6c3f9ec" xml:space="preserve">
+  <source>Recording</source>
+</trans-unit>
+<trans-unit id="s4787d90b9bbdd663" xml:space="preserve">
+  <source><x id="0" equiv-text="${min}"/>+ stars</source>
+</trans-unit>
+<trans-unit id="s0382d73823585617" xml:space="preserve">
+  <source><x id="0" equiv-text="${key}"/>: <x id="1" equiv-text="${value}"/></source>
+</trans-unit>
+<trans-unit id="s58bfb494feb8eb02" xml:space="preserve">
+  <source><x id="0" equiv-text="${count}"/> selected</source>
+</trans-unit>
+<trans-unit id="sff65a6d82aa9a420" xml:space="preserve">
+  <source>Not <x id="0" equiv-text="${value}"/></source>
+</trans-unit>
+<trans-unit id="s3e8f4c5dbd4d8d14" xml:space="preserve">
+  <source>Add taper "<x id="0" equiv-text="${value}"/>"</source>
+</trans-unit>
+<trans-unit id="s5063471ea0b7adbd" xml:space="preserve">
+  <source>Venues</source>
+</trans-unit>
+<trans-unit id="s27da90b4f1e23a32" xml:space="preserve">
+  <source>Cities</source>
+</trans-unit>
+<trans-unit id="s737d5084f63002f2" xml:space="preserve">
+  <source>Tapers</source>
+</trans-unit>
+<trans-unit id="s03b070fe5f01292d" xml:space="preserve">
+  <source>Recordings</source>
+</trans-unit>
+<trans-unit id="sdb40b6460d181059" xml:space="preserve">
+  <source>Ratings</source>
+</trans-unit>
+<trans-unit id="s71fb07f349ff3233" xml:space="preserve">
+  <source>Venue contains "<x id="0" equiv-text="${chip.value}"/>"</source>
+</trans-unit>
+<trans-unit id="sb9b3f3359f3838cd" xml:space="preserve">
+  <source>City contains "<x id="0" equiv-text="${chip.value}"/>"</source>
+</trans-unit>
+<trans-unit id="s166fdab0b42f7e26" xml:space="preserve">
+  <source>Taped by "<x id="0" equiv-text="${chip.value}"/>"</source>
+</trans-unit>
+<trans-unit id="s6346054a3e70f872" xml:space="preserve">
+  <source>Search filters</source>
+</trans-unit>
+<trans-unit id="s729722de8e529137" xml:space="preserve">
+  <source>Remove filter <x id="0" equiv-text="${label}"/></source>
+</trans-unit>
+<trans-unit id="sa618a5b1b8b5fe71" xml:space="preserve">
+  <source>Filter removed: <x id="0" equiv-text="${label}"/>.</source>
+</trans-unit>
+<trans-unit id="sec203691809bf0c5" xml:space="preserve">
+  <source>Loaded <x id="0" equiv-text="${loaded}"/> of <x id="1" equiv-text="${all}"/> artists</source>
+</trans-unit>
+<trans-unit id="se77fb738e7d8cba7" xml:space="preserve">
+  <source>Loaded <x id="0" equiv-text="${loaded}"/> of <x id="1" equiv-text="${all}"/> shows</source>
+</trans-unit>
+<trans-unit id="s047026b5959aac41" xml:space="preserve">
+  <source>No shows match these filters.</source>
 </trans-unit>
 </body>
 </file>
