@@ -6200,6 +6200,12 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       <trans-unit id="s67f8ed5aa656c3f0" xml:space="preserve">
         <source>No recordings available for <x id="0" equiv-text="${label}"/></source>
       </trans-unit>
+      <trans-unit id="s6d1d52c2cb5cfc9e" xml:space="preserve">
+        <source>This is taking longer than usual. Thanks for waiting.</source>
+      </trans-unit>
+      <trans-unit id="sc9eef6d7b4a0e9f1" xml:space="preserve">
+        <source>We couldn't load this page. Please try again.</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
