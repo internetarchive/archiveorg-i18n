@@ -2175,10 +2175,6 @@ Não é possível reutilizar um nome de exibição depois que ele é alterado.</
   <source>This item no longer demonstrates the theater it is listed under.</source>
 <target state="needs-review-translation">Este item não demonstra mais o theater em que está listado.</target>
 </trans-unit>
-<trans-unit id="s22f8adf5d4967ae2">
-  <source>View this item on archive.org</source>
-<target state="needs-review-translation">Ver este item no archive.org</target>
-</trans-unit>
 <trans-unit id="sb3f922fbbc355ef7">
   <source>Creator</source>
 <target state="needs-review-translation">Criador</target>
