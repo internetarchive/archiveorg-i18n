@@ -2148,10 +2148,6 @@ Ein Anzeigename kann nach einer Änderung nicht erneut verwendet werden.</target
   <source>This item no longer demonstrates the theater it is listed under.</source>
 <target state="needs-review-translation">Dieses Objekt zeigt das Theater, unter dem es aufgeführt ist, nicht mehr.</target>
 </trans-unit>
-<trans-unit id="s22f8adf5d4967ae2">
-  <source>View this item on archive.org</source>
-<target state="needs-review-translation">Dieses Objekt auf archive.org ansehen</target>
-</trans-unit>
 <trans-unit id="sb3f922fbbc355ef7">
   <source>Creator</source>
 <target state="needs-review-translation">Ersteller</target>
