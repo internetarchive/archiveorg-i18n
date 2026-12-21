@@ -6068,10 +6068,6 @@ You cannot re-use a screenname once it has been changed.</source>
         <source>About this item</source>
         <target state="needs-review-translation">À propos de cet élément</target>
       </trans-unit>
-      <trans-unit id="s22f8adf5d4967ae2">
-        <source>View this item on archive.org</source>
-        <target state="needs-review-translation">Voir cet élément sur archive.org</target>
-      </trans-unit>
       <trans-unit id="s1ad5b0494c0a024b">
         <source>View full item on archive.org</source>
         <target state="needs-review-translation">Voir l’élément complet sur archive.org</target>
