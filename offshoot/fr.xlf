@@ -5754,10 +5754,6 @@ You cannot re-use a screenname once it has been changed.</source>
         <source>more +</source>
         <target state="needs-review-translation">plus +</target>
       </trans-unit>
-      <trans-unit id="s0d60d8c3e1c037ee">
-        <source>Remember, these are not ‘bootlegs’, they are permitted non-commercial recordings, generously curated and provided by lovers of music, which reminding us listeners, with every stream, why we’re going to buy a ticket to that next live music show that comes through town …or we’ll go on a road trip to see them. (Note: “Road trip mode” is the little truck icon on the mobile player :). Enjoy!</source>
-        <target state="needs-review-translation">N’oubliez pas : ce ne sont pas des « bootlegs », ce sont des enregistrements non commerciaux autorisés, généreusement sélectionnés et fournis par des amoureux de la musique, qui nous rappellent, à nous auditeurs, à chaque écoute, pourquoi nous allons acheter une place pour le prochain concert qui passe près de chez nous… ou partir en road trip pour les voir. (Note : le « mode road trip » est la petite icône de camion sur le lecteur mobile :). Bonne écoute !</target>
-      </trans-unit>
       <trans-unit id="s0f4111aa18968179">
         <source>About Tapers</source>
         <target state="needs-review-translation">À propos des tapers</target>
@@ -6509,6 +6505,9 @@ You cannot re-use a screenname once it has been changed.</source>
       </trans-unit>
       <trans-unit id="sc9eef6d7b4a0e9f1" xml:space="preserve">
         <source>We couldn't load this page. Please try again.</source>
+      </trans-unit>
+      <trans-unit id="sad1e2af80ad3f9b6" xml:space="preserve">
+        <source>Remember, these are not ‘bootlegs’, they are permitted non-commercial recordings, generously curated and provided by lovers of music, which reminding us listeners, with every stream, why we’re going to buy a ticket to that next live music show that comes through town …or we’ll go on a road trip to see them. Enjoy!</source>
       </trans-unit>
     </body>
   </file>
