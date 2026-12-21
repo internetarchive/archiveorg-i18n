@@ -2148,10 +2148,6 @@ You cannot re-use a screenname once it has been changed.</source>
   <source>This item no longer demonstrates the theater it is listed under.</source>
 <target state="needs-review-translation">此项目不再能演示其所列出的展示区。</target>
 </trans-unit>
-<trans-unit id="s22f8adf5d4967ae2">
-  <source>View this item on archive.org</source>
-<target state="needs-review-translation">在 archive.org 上查看此项目</target>
-</trans-unit>
 <trans-unit id="sb3f922fbbc355ef7">
   <source>Creator</source>
 <target state="needs-review-translation">创作者</target>
