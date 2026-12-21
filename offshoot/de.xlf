@@ -3562,10 +3562,6 @@ Ein Anzeigename kann nach einer Änderung nicht erneut verwendet werden.</target
   <source>more +</source>
 <target state="needs-review-translation">mehr +</target>
 </trans-unit>
-<trans-unit id="s0d60d8c3e1c037ee">
-  <source>Remember, these are not ‘bootlegs’, they are permitted non-commercial recordings, generously curated and provided by lovers of music, which reminding us listeners, with every stream, why we’re going to buy a ticket to that next live music show that comes through town …or we’ll go on a road trip to see them. (Note: “Road trip mode” is the little truck icon on the mobile player :). Enjoy!</source>
-<target state="needs-review-translation">Denken Sie daran: Das sind keine „Bootlegs“, sondern erlaubte nichtkommerzielle Aufnahmen, großzügig kuratiert und bereitgestellt von Musikliebhabern. Sie erinnern uns Hörer bei jedem Stream daran, warum wir uns eine Karte für das nächste Live-Konzert in der Stadt kaufen … oder dafür auf einen Roadtrip gehen. (Hinweis: Der „Roadtrip-Modus“ ist das kleine Lkw-Symbol im mobilen Player :). Viel Spaß!</target>
-</trans-unit>
 <trans-unit id="s0f4111aa18968179">
   <source>About Tapers</source>
 <target state="needs-review-translation">Über Taper</target>
@@ -6562,6 +6558,9 @@ Ein Anzeigename kann nach einer Änderung nicht erneut verwendet werden.</target
 </trans-unit>
 <trans-unit id="sc9eef6d7b4a0e9f1" xml:space="preserve">
   <source>We couldn't load this page. Please try again.</source>
+</trans-unit>
+<trans-unit id="sad1e2af80ad3f9b6" xml:space="preserve">
+  <source>Remember, these are not ‘bootlegs’, they are permitted non-commercial recordings, generously curated and provided by lovers of music, which reminding us listeners, with every stream, why we’re going to buy a ticket to that next live music show that comes through town …or we’ll go on a road trip to see them. Enjoy!</source>
 </trans-unit>
 </body>
 </file>
