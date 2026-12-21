@@ -3562,10 +3562,6 @@ You cannot re-use a screenname once it has been changed.</source>
   <source>more +</source>
 <target state="needs-review-translation">больше +</target>
 </trans-unit>
-<trans-unit id="s0d60d8c3e1c037ee">
-  <source>Remember, these are not ‘bootlegs’, they are permitted non-commercial recordings, generously curated and provided by lovers of music, which reminding us listeners, with every stream, why we’re going to buy a ticket to that next live music show that comes through town …or we’ll go on a road trip to see them. (Note: “Road trip mode” is the little truck icon on the mobile player :). Enjoy!</source>
-<target state="needs-review-translation">Помните: это не «бутлеги», а разрешённые некоммерческие записи, которые щедро собирают и предоставляют любители музыки. С каждым стримом они напоминают нам, слушателям, почему мы купим билет на следующий концерт в нашем городе… или отправимся ради него в поездку. (Примечание: «режим road trip» — это значок грузовичка в мобильном плеере :). Приятного прослушивания!</target>
-</trans-unit>
 <trans-unit id="s0f4111aa18968179">
   <source>About Tapers</source>
 <target state="needs-review-translation">О тейперах</target>
@@ -6553,6 +6549,9 @@ You cannot re-use a screenname once it has been changed.</source>
 </trans-unit>
 <trans-unit id="sc9eef6d7b4a0e9f1" xml:space="preserve">
   <source>We couldn't load this page. Please try again.</source>
+</trans-unit>
+<trans-unit id="sad1e2af80ad3f9b6" xml:space="preserve">
+  <source>Remember, these are not ‘bootlegs’, they are permitted non-commercial recordings, generously curated and provided by lovers of music, which reminding us listeners, with every stream, why we’re going to buy a ticket to that next live music show that comes through town …or we’ll go on a road trip to see them. Enjoy!</source>
 </trans-unit>
 </body>
 </file>
