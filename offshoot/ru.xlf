@@ -6556,6 +6556,15 @@ You cannot re-use a screenname once it has been changed.</source>
 <trans-unit id="s07f01a0ba676d31c" xml:space="preserve">
   <source>Removed <x id="0" equiv-text="${removal.title}"/> from queue</source>
 </trans-unit>
+<trans-unit id="sf394ac7198536c71" xml:space="preserve">
+  <source>This book is a donation item, comprising metadata about books donated to the Internet Archive that have not yet begun the digitization process.</source>
+</trans-unit>
+<trans-unit id="s15a2565859d33eb8" xml:space="preserve">
+  <source>Donation item details</source>
+</trans-unit>
+<trans-unit id="hb2aafa7c9d707447" xml:space="preserve">
+  <source>This book is <x id="0" equiv-text="&lt;a href=&quot;${link.itemUrl}&quot;&gt;"/>available with additional data<x id="1" equiv-text="&lt;/a&gt;"/> at <x id="2" equiv-text="&lt;a href=&quot;${link.siteUrl}&quot;&gt;${link.siteName}&lt;/a&gt;"/>.</source>
+</trans-unit>
 </body>
 </file>
 </xliff>
