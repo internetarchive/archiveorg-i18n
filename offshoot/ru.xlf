@@ -6553,6 +6553,9 @@ You cannot re-use a screenname once it has been changed.</source>
 <trans-unit id="sad1e2af80ad3f9b6" xml:space="preserve">
   <source>Remember, these are not ‘bootlegs’, they are permitted non-commercial recordings, generously curated and provided by lovers of music, which reminding us listeners, with every stream, why we’re going to buy a ticket to that next live music show that comes through town …or we’ll go on a road trip to see them. Enjoy!</source>
 </trans-unit>
+<trans-unit id="s07f01a0ba676d31c" xml:space="preserve">
+  <source>Removed <x id="0" equiv-text="${removal.title}"/> from queue</source>
+</trans-unit>
 </body>
 </file>
 </xliff>
