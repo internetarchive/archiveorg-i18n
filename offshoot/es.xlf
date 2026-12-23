@@ -6017,9 +6017,6 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       <trans-unit id="se87d9c223c030be1" xml:space="preserve">
         <source>Filter cities, or type one</source>
       </trans-unit>
-      <trans-unit id="sa1d552d5001dea51" xml:space="preserve">
-        <source>Type a taper's name</source>
-      </trans-unit>
       <trans-unit id="s3db7bfc29d30d5b9" xml:space="preserve">
         <source>Show dates</source>
       </trans-unit>
@@ -6040,9 +6037,6 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       </trans-unit>
       <trans-unit id="s1be236fede98f9dc" xml:space="preserve">
         <source>Showing the earliest dates. Pick a year or month to see more.</source>
-      </trans-unit>
-      <trans-unit id="s7eae544eae942813" xml:space="preserve">
-        <source>Type a name above to add a taper filter.</source>
       </trans-unit>
       <trans-unit id="s472db6d238c0b161" xml:space="preserve">
         <source>Nothing matches this filter.</source>
@@ -6143,9 +6137,6 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       <trans-unit id="sff65a6d82aa9a420" xml:space="preserve">
         <source>Not <x id="0" equiv-text="${value}"/></source>
       </trans-unit>
-      <trans-unit id="s3e8f4c5dbd4d8d14" xml:space="preserve">
-        <source>Add taper "<x id="0" equiv-text="${value}"/>"</source>
-      </trans-unit>
       <trans-unit id="s5063471ea0b7adbd" xml:space="preserve">
         <source>Venues</source>
       </trans-unit>
@@ -6214,6 +6205,9 @@ No puedes reutilizar un nombre de usuario una vez que lo has cambiado.</target>
       </trans-unit>
       <trans-unit id="hb2aafa7c9d707447" xml:space="preserve">
         <source>This book is <x id="0" equiv-text="&lt;a href=&quot;${link.itemUrl}&quot;&gt;"/>available with additional data<x id="1" equiv-text="&lt;/a&gt;"/> at <x id="2" equiv-text="&lt;a href=&quot;${link.siteUrl}&quot;&gt;${link.siteName}&lt;/a&gt;"/>.</source>
+      </trans-unit>
+      <trans-unit id="sf338af9d1c88bb61" xml:space="preserve">
+        <source>Filter tapers, or type one</source>
       </trans-unit>
     </body>
   </file>
