@@ -6597,6 +6597,12 @@ Não é possível reutilizar um nome de exibição depois que ele é alterado.</
 <trans-unit id="sf338af9d1c88bb61" xml:space="preserve">
   <source>Filter tapers, or type one</source>
 </trans-unit>
+<trans-unit id="s668e79fb206b9ed0" xml:space="preserve">
+  <source>1 Preview</source>
+</trans-unit>
+<trans-unit id="h3a6acfee48f050a2" xml:space="preserve">
+  <source><x id="0" equiv-text="${countTemplate(this.viewCount)}"/> Previews</source>
+</trans-unit>
 </body>
 </file>
 </xliff>
