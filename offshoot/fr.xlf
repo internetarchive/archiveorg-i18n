@@ -1998,10 +1998,6 @@ You cannot re-use a screenname once it has been changed.</source>
         <source>Too many attempts</source>
         <target state="translated">Trop de tentatives</target>
       </trans-unit>
-      <trans-unit id="s0dbbfecbb7314b8b" xml:space="preserve">
-        <source>A 6-digit code has been emailed to:</source>
-        <target state="translated">Un code à 6 chiffres a été envoyé par e-mail à :</target>
-      </trans-unit>
       <trans-unit id="s1549746e4d7ac0b6" xml:space="preserve">
         <source>your email address</source>
         <target state="translated">votre adresse e-mail</target>
@@ -6523,6 +6519,9 @@ You cannot re-use a screenname once it has been changed.</source>
       </trans-unit>
       <trans-unit id="s41350319c92ab47c" xml:space="preserve">
         <source>ILL</source>
+      </trans-unit>
+      <trans-unit id="s23979e60d2456639" xml:space="preserve">
+        <source>A code has been emailed to:</source>
       </trans-unit>
     </body>
   </file>
