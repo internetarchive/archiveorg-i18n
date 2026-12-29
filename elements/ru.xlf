@@ -1377,6 +1377,9 @@
 <trans-unit id="se7b1c39161535322" xml:space="preserve">
   <source>Go to this item on the Internet Archive</source>
 </trans-unit>
+<trans-unit id="s39a1c0fba3c4237c" xml:space="preserve">
+  <source>This is a large image (<x id="0" equiv-text="${megabytes}"/> MB), so it may take a while to load.</source>
+</trans-unit>
 </body>
 </file>
 </xliff>
